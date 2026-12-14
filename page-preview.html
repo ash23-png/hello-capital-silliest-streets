@@ -33,7 +33,7 @@
 .hcs .hcs-card h4{font-size:19px;line-height:1.2;font-weight:800;margin:0 0 8px}
 .hcs .hcs-card h4 span{display:block;font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-top:4px}
 .hcs .hcs-card p{font-size:15.5px;line-height:1.5;margin:0 0 12px}
-.hcs .hcs-card .hcs-fig{font-size:14px;color:var(--muted)}
+.hcs .hcs-card .hcs-fig{font-size:14px;color:var(--muted)}.hcs .hcs-card .hcs-fig .hcs-yr{font-size:12px;opacity:.8}.hcs .hcs-card .hcs-fig .hcs-big{display:block;margin-top:2px;font-size:21px;font-weight:800;letter-spacing:-.2px;color:var(--navy)}
 .hcs blockquote{margin:28px 0;padding:20px 22px;background:var(--pale);border-radius:12px;color:var(--navy);font-size:19px;line-height:1.5}
 .hcs blockquote p{margin:0 0 8px}
 .hcs blockquote cite{display:block;font-style:normal;font-size:14px;font-weight:700;color:var(--blue)}
@@ -41,6 +41,11 @@
 .hcs .hcs-cta{margin:22px 0;padding:20px 22px;border:1.5px solid var(--blue);border-radius:12px}
 .hcs .hcs-small{font-size:14.5px;line-height:1.6;color:var(--muted)}
 .hcs .hcs-small li{margin:0 0 4px}
+.hcs .hcs-prices{list-style:none;margin:14px 0 6px;padding:0}.hcs .hcs-prices li{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1.4fr) auto;gap:12px;align-items:center;padding:7px 0;border-bottom:1px solid var(--line);margin:0}
+.hcs .hcs-pl{font-size:14.5px;line-height:1.3;color:var(--muted)}.hcs .hcs-pl b{display:block;font-size:15.5px;color:var(--navy)}
+.hcs .hcs-pb{height:12px;background:var(--pale);border-radius:6px;overflow:hidden}.hcs .hcs-pb i{display:block;height:100%;background:var(--blue);border-radius:6px}
+.hcs .hcs-pv{font-weight:800;color:var(--navy);font-size:15.5px;text-align:right;min-width:78px}.hcs .hcs-pnote{font-size:14px;color:var(--muted);margin:6px 0 0}
+@media (max-width:640px){.hcs .hcs-prices li{grid-template-columns:1fr auto;}.hcs .hcs-pb{grid-column:1 / -1;order:3}}
 @media (max-width:640px){.hcs{font-size:16.5px}.hcs .hcs-cards{grid-template-columns:1fr}.hcs .hcs-lede{font-size:18.5px}.hcs .hcs-wide{padding:0}}
 </style>
 
@@ -48,7 +53,7 @@
   <p class="hcs-kicker">Hello Capital study</p>
   <h1>Australia's silliest street names <span>and does a silly name make a home cheaper?</span></h1>
   <p class="hcs-lede">No, a silly name doesn't make a home cheaper.</p>
-  <p>We checked 25 years of home sales in New South Wales. Homes on silly-named streets sold for about 4% less than other homes in the same suburb. But ordinary streets vary by more than that, so the name isn't what sets the price.</p>
+  <p>We checked 25 years of home sales in New South Wales. Homes on silly-named streets sold for about 3.5% less than other homes in the same suburb. But ordinary streets vary by more than that, so the name isn't what sets the price.</p>
   <p>At <a href="https://www.hellocapital.com.au">Hello Capital</a>, we help Australians pay less for their home loan. We compare more than 90 lenders and make them fight for your business. So we spend a lot of time thinking about what a home really costs, and what changes it.</p>
   <p>That's why Drop Bear Lane, Titwobble Lane and Vegemite Way caught our eye. Can a funny name on the street sign knock money off a home? We set out to find out.</p>
 
@@ -58,32 +63,32 @@
     <p style="margin:0 0 6px;font-weight:800;font-size:20px;color:var(--navy)">What we did</p>
     <ol style="margin-bottom:0">
       <li><strong>We found 113 of Australia's silliest street names,</strong> at least ten in every state and territory.</li>
-      <li><strong>We put them all on a map.</strong> The colours show what people in each street's suburb typically pay on their home loan each month, from the latest Census. It's the suburb's figure, not the street's.</li>
-      <li><strong>We checked if a silly name makes a home cheaper,</strong> using real home sales in New South Wales. We compared each sale on a silly-named street with other sales in the same suburb.</li>
+      <li><strong>We put them all on a map.</strong> The colours show what renters in each street's suburb typically pay each week, from the latest Census. It's the suburb's figure, not the street's.</li>
+      <li><strong>We checked if a silly name makes a home cheaper,</strong> using real home sales in New South Wales. We compared each sale on a silly-named street with other sales in the same suburb, and looked up what houses there sell for today.</li>
     </ol>
   </div>
 
   <h2>What we found</h2>
   <ul class="hcs-findings">
-    <li><strong>No real discount:</strong> homes on silly streets in New South Wales sold for about 4% less than their neighbours. Ordinary streets swing further than that by chance.</li>
-    <li><strong>22% cheaper vs 17% dearer:</strong> two silly names, opposite results. Kissing Point Road, Turramurra, sold for about 22% less. Yowie Avenue, Caringbah South, sold for about 17% more.</li>
-    <li><strong>113 silly streets, every state and territory:</strong> from Drop Bear Lane in New South Wales to Titwobble Lane in Victoria and Dodgy Drive in South Australia.</li>
-    <li><strong>&#36;238 a month:</strong> a half-point lower interest rate would save about &#36;238 a month on the average new home loan. A 4% lower price would save about &#36;184. The rate beats the name.</li>
+    <li><strong>No real discount:</strong> homes on silly streets in New South Wales sold for about 3.5% less than their neighbours. Ordinary streets swing further than that by chance.</li>
+    <li><strong>Same silliness, opposite results:</strong> Kissing Point Road sat about 14% below the rest of Turramurra, roughly &#36;460,000 on a typical house there today. Yowie Avenue sat about 14% above the rest of Caringbah South, roughly &#36;340,000 more.</li>
+    <li><strong>Silly names at every price:</strong> typical house prices run from about &#36;290,000 in Coonabarabran, home of Bingie Grumble Road, to about &#36;3.4 million in Turramurra.</li>
+    <li><strong>&#36;238 a month:</strong> a half-point lower interest rate would save about &#36;238 a month on the average new home loan. A 3.5% lower price would save about &#36;160. The rate beats the name.</li>
   </ul>
 
   <h2>The map</h2>
-  <p>Every street is on the map. Tap a state to zoom in, or search for your street in the table under the map. Pin colours show each suburb's typical home loan repayment from the latest Census, not today's prices.</p>
-  <div class="hcs-wide"><iframe data-hcs-map src="https://ash23-png.github.io/hello-capital-silliest-streets/map.html" title="Map of Australia's silliest street names and typical home loan repayments" loading="lazy"></iframe></div>
+  <p>Every street is on the map. Tap a state to zoom in, or search for your street in the table under the map. Pin colours show each suburb's typical weekly rent from the latest Census.</p>
+  <div class="hcs-wide"><iframe data-hcs-map src="https://ash23-png.github.io/hello-capital-silliest-streets/map.html" title="Map of Australia's silliest street names and typical rents" loading="lazy"></iframe></div>
 
   <h2>Australia's 14 silliest streets</h2>
   <p>Our four favourites come first, then ten more.</p>
   <h3>Our top four</h3>
   <div class="hcs-cards">
-    <div class="hcs-card"><h4>Drop Bear Lane<span>Moore Creek, NSW</span></h4><p>Look up. Look way up.</p><p class="hcs-fig">Suburb's typical home loan repayment: <b>&#36;2,167 a month</b><br>Suburb's typical rent: <b>&#36;450 a week</b></p></div><div class="hcs-card"><h4>Dodgy Drive<span>Andamooka, SA</span></h4><p>We'd check the brakes.</p><p class="hcs-fig">Suburb's typical home loan repayment: <b>&#36;867 a month</b><br>Suburb's typical rent: <b>&#36;150 a week</b></p></div><div class="hcs-card"><h4>Titwobble Lane<span>Wedderburn, VIC</span></h4><p>Try saying it three times fast.</p><p class="hcs-fig">Suburb's typical home loan repayment: <b>&#36;802 a month</b><br>Suburb's typical rent: <b>&#36;174 a week</b></p></div><div class="hcs-card"><h4>Vegemite Way<span>Port Melbourne, VIC</span></h4><p>The most Australian address in the study. Port Melbourne's typical home loan repayment is about a third above Victoria's typical repayment.</p><p class="hcs-fig">Suburb's typical home loan repayment: <b>&#36;2,500 a month</b><br>Suburb's typical rent: <b>&#36;540 a week</b></p></div>
+    <div class="hcs-card"><h4>Drop Bear Lane<span>Moore Creek, NSW</span></h4><p>Look up. Look way up.</p><p class="hcs-fig">Typical rent in Moore Creek <span class="hcs-yr">(2021 Census)</span><b class="hcs-big">&#36;450 a week</b></p></div><div class="hcs-card"><h4>Dodgy Drive<span>Andamooka, SA</span></h4><p>We'd check the brakes.</p><p class="hcs-fig">Typical rent in Andamooka <span class="hcs-yr">(2021 Census)</span><b class="hcs-big">&#36;150 a week</b></p></div><div class="hcs-card"><h4>Titwobble Lane<span>Wedderburn, VIC</span></h4><p>Try saying it three times fast.</p><p class="hcs-fig">Typical rent in Wedderburn <span class="hcs-yr">(2021 Census)</span><b class="hcs-big">&#36;174 a week</b></p></div><div class="hcs-card"><h4>Vegemite Way<span>Port Melbourne, VIC</span></h4><p>The most Australian address in the study. Rents in Port Melbourne run nearly half above Victoria's typical rent.</p><p class="hcs-fig">Typical rent in Port Melbourne <span class="hcs-yr">(2021 Census)</span><b class="hcs-big">&#36;540 a week</b></p></div>
   </div>
   <h3>Ten more favourites</h3>
   <div class="hcs-cards">
-    <div class="hcs-card"><h4>Curly Dick Road<span>Meadow Flat, NSW</span></h4><p>A road made for double takes.</p><p class="hcs-fig">Suburb's typical home loan repayment: <b>&#36;2,000 a month</b><br>Suburb's typical rent: <b>&#36;323 a week</b></p></div><div class="hcs-card"><h4>Dirty Butter Creek Road<span>Araluen, NSW</span></h4><p>Sounds like something that went wrong at breakfast.</p><p class="hcs-fig">Suburb's typical home loan repayment: <b>&#36;1,105 a month</b><br>Suburb's typical rent: <b>&#36;225 a week</b></p></div><div class="hcs-card"><h4>Bum Bum Creek Road<span>Emu Creek, QLD</span></h4><p>Said twice, for emphasis.</p><p class="hcs-fig">Suburb's typical home loan repayment: <b>&#36;1,083 a month</b><br>Suburb's typical rent: <b>&#36;260 a week</b></p></div><div class="hcs-card"><h4>Costalot Street<span>Oxley, QLD</span></h4><p>Does it? Oxley's typical home loan repayment is about 15% above Queensland's typical repayment.</p><p class="hcs-fig">Suburb's typical home loan repayment: <b>&#36;1,993 a month</b><br>Suburb's typical rent: <b>&#36;400 a week</b></p></div><div class="hcs-card"><h4>Uranus Avenue<span>Seven Hills, QLD</span></h4><p>Repayments in Seven Hills are almost out of this world: about 56% above Queensland's typical repayment.</p><p class="hcs-fig">Suburb's typical home loan repayment: <b>&#36;2,700 a month</b><br>Suburb's typical rent: <b>&#36;450 a week</b></p></div><div class="hcs-card"><h4>Stinky Creek Road<span>Tiatukia, SA</span></h4><p>Hold your nose.</p><p class="hcs-fig">Suburb's typical home loan repayment: <b>&#36;1,560 a month</b><br>Suburb's typical rent: <b>&#36;320 a week</b></p></div><div class="hcs-card"><h4>Rubbish Tip Road<span>Rhynie, SA</span></h4><p>Not the address you'd put on a wedding invitation.</p><p class="hcs-fig">Suburb's typical home loan repayment: <b>&#36;1,134 a month</b><br>Suburb's typical rent: <b>&#36;200 a week</b></p></div><div class="hcs-card"><h4>Busty Road<span>Apollo Bay, VIC</span></h4><p>Say it with a straight face.</p><p class="hcs-fig">Suburb's typical home loan repayment: <b>&#36;1,700 a month</b><br>Suburb's typical rent: <b>&#36;300 a week</b></p></div><div class="hcs-card"><h4>Pooh Corner Lane<span>Freeburgh, VIC</span></h4><p>A very good place for honey. We hope.</p><p class="hcs-fig">Suburb's typical home loan repayment: <b>&#36;1,083 a month</b><br>Suburb's typical rent: <b>&#36;350 a week</b></p></div><div class="hcs-card"><h4>Struggle Street<span>Xantippe, WA</span></h4><p>Too few people live here for Census figures.</p></div>
+    <div class="hcs-card"><h4>Curly Dick Road<span>Meadow Flat, NSW</span></h4><p>A road made for double takes.</p><p class="hcs-fig">Typical rent in Meadow Flat <span class="hcs-yr">(2021 Census)</span><b class="hcs-big">&#36;323 a week</b></p></div><div class="hcs-card"><h4>Dirty Butter Creek Road<span>Araluen, NSW</span></h4><p>Sounds like something that went wrong at breakfast.</p><p class="hcs-fig">Typical rent in Araluen <span class="hcs-yr">(2021 Census)</span><b class="hcs-big">&#36;225 a week</b></p></div><div class="hcs-card"><h4>Bum Bum Creek Road<span>Emu Creek, QLD</span></h4><p>Said twice, for emphasis.</p><p class="hcs-fig">Typical rent in Emu Creek <span class="hcs-yr">(2021 Census)</span><b class="hcs-big">&#36;260 a week</b></p></div><div class="hcs-card"><h4>Costalot Street<span>Oxley, QLD</span></h4><p>Does it? Oxley's typical rent is about 10% above Queensland's.</p><p class="hcs-fig">Typical rent in Oxley <span class="hcs-yr">(2021 Census)</span><b class="hcs-big">&#36;400 a week</b></p></div><div class="hcs-card"><h4>Uranus Avenue<span>Seven Hills, QLD</span></h4><p>Rents in Seven Hills are almost out of this world: nearly a quarter above Queensland's typical rent.</p><p class="hcs-fig">Typical rent in Seven Hills <span class="hcs-yr">(2021 Census)</span><b class="hcs-big">&#36;450 a week</b></p></div><div class="hcs-card"><h4>Stinky Creek Road<span>Tiatukia, SA</span></h4><p>Hold your nose.</p><p class="hcs-fig">Typical rent in Tiatukia <span class="hcs-yr">(2021 Census)</span><b class="hcs-big">&#36;320 a week</b></p></div><div class="hcs-card"><h4>Rubbish Tip Road<span>Rhynie, SA</span></h4><p>Not the address you'd put on a wedding invitation.</p><p class="hcs-fig">Typical rent in Rhynie <span class="hcs-yr">(2021 Census)</span><b class="hcs-big">&#36;200 a week</b></p></div><div class="hcs-card"><h4>Busty Road<span>Apollo Bay, VIC</span></h4><p>Say it with a straight face.</p><p class="hcs-fig">Typical rent in Apollo Bay <span class="hcs-yr">(2021 Census)</span><b class="hcs-big">&#36;300 a week</b></p></div><div class="hcs-card"><h4>Pooh Corner Lane<span>Freeburgh, VIC</span></h4><p>A very good place for honey. We hope.</p><p class="hcs-fig">Typical rent in Freeburgh <span class="hcs-yr">(2021 Census)</span><b class="hcs-big">&#36;350 a week</b></p></div><div class="hcs-card"><h4>Struggle Street<span>Xantippe, WA</span></h4><p>Too few people live here for Census figures.</p></div>
   </div>
 
   <h2>Picks from every state and territory</h2>
@@ -104,22 +109,39 @@
   <h2>Does a silly name cost you?</h2>
   <p>We tested this in New South Wales, using home sales from 2001 to 2025. For each home sold on a silly street, we compared its price with other homes sold in the same suburb that year. Then we averaged the gaps.</p>
   <ul>
-    <li><strong>The answer:</strong> about 4% cheaper than their suburb.</li>
-    <li><strong>Is that a real discount?</strong> No. We ran the same test on ordinary streets, and they came out up to 11% cheaper or 12% dearer just by chance. So 4% is normal.</li>
+    <li><strong>The answer:</strong> about 3.5% cheaper than their suburb.</li>
+    <li><strong>Is that a real discount?</strong> No. We ran the same test on ordinary streets, and they came out anywhere from about 9% cheaper to 18% dearer just by chance. So 3.5% is normal.</li>
   </ul>
   <p>Some streets did stand out:</p>
   <ul>
-    <li><strong>Kissing Point Road, Turramurra:</strong> 37 sales, about 22% below its suburb.</li>
-    <li><strong>Yowie Avenue, Caringbah South:</strong> 11 sales, about 17% above its suburb.</li>
-    <li><strong>Bong Bong Road, Horsley:</strong> 28 sales, about 3% below its suburb.</li>
+    <li><strong>Kissing Point Road, Turramurra:</strong> about 14% below its suburb. On today's prices, that's roughly &#36;460,000 less than a typical Turramurra house.</li>
+    <li><strong>Yowie Avenue, Caringbah South:</strong> about 14% above its suburb, roughly &#36;340,000 more than a typical Caringbah South house.</li>
+    <li><strong>Bong Bong Road, Horsley:</strong> about 2% below its suburb, so barely any different.</li>
   </ul>
-  <p>Where a street is matters far more than what it's called. We could only test prices in New South Wales, so for other states the map shows Census figures instead.</p>
+  <p>Kissing Point Road is a busy main road, and busy roads often sell for less. Turramurra's Comenarra Parkway, a main road with a very ordinary name, sat about 30% below the rest of the suburb. Where a street is matters far more than what it's called.</p>
+
+  <h3>Silly names at every price</h3>
+  <p>The typical house price in each street's suburb, from 2025 sales. New South Wales only, where sales records are free to use.</p>
+  <ul class="hcs-prices">
+<li><span class="hcs-pl"><b>Bingie Grumble Road</b>Coonabarabran</span><span class="hcs-pb"><i style="width:8%"></i></span><span class="hcs-pv">&#36;290,000</span></li>
+<li><span class="hcs-pl"><b>Drop Bear Lane</b>Moore Creek</span><span class="hcs-pb"><i style="width:14%"></i></span><span class="hcs-pv">&#36;480,000</span></li>
+<li><span class="hcs-pl"><b>Possum Hole Lane</b>Ulmarra</span><span class="hcs-pb"><i style="width:17%"></i></span><span class="hcs-pv">&#36;580,000</span></li>
+<li><span class="hcs-pl"><b>Tilly Willy Street</b>Macksville</span><span class="hcs-pb"><i style="width:18%"></i></span><span class="hcs-pv">&#36;620,000</span></li>
+<li><span class="hcs-pl"><b>Flirtation Avenue</b>Mudgee</span><span class="hcs-pb"><i style="width:21%"></i></span><span class="hcs-pv">&#36;700,000</span></li>
+<li><span class="hcs-pl"><b>Minni Ha Ha Road</b>Katoomba</span><span class="hcs-pb"><i style="width:25%"></i></span><span class="hcs-pv">&#36;860,000</span></li>
+<li><span class="hcs-pl"><b>Fat Duck Road</b>Woombah</span><span class="hcs-pb"><i style="width:27%"></i></span><span class="hcs-pv">&#36;900,000</span></li>
+<li><span class="hcs-pl"><b>Bong Bong Road</b>Horsley</span><span class="hcs-pb"><i style="width:27%"></i></span><span class="hcs-pv">&#36;900,000</span></li>
+<li><span class="hcs-pl"><b>Nut Bush Drive</b>Medowie</span><span class="hcs-pb"><i style="width:28%"></i></span><span class="hcs-pv">&#36;940,000</span></li>
+<li><span class="hcs-pl"><b>Jolly Nose Drive</b>Bonny Hills</span><span class="hcs-pb"><i style="width:28%"></i></span><span class="hcs-pv">&#36;960,000</span></li>
+<li><span class="hcs-pl"><b>Yowie Avenue</b>Caringbah South</span><span class="hcs-pb"><i style="width:72%"></i></span><span class="hcs-pv">&#36;2.4m</span></li>
+<li><span class="hcs-pl"><b>Kissing Point Road</b>Turramurra</span><span class="hcs-pb"><i style="width:100%"></i></span><span class="hcs-pv">&#36;3.4m</span></li>
+</ul><p class="hcs-pnote">Typical house in New South Wales: about &#36;1.1m.</p>
 
   <figure class="hcs-photo"><img src="https://ash23-png.github.io/hello-capital-silliest-streets/silliest-streets-photo-chatswood-home.jpg" alt="A brick bungalow with a red tiled roof and white picket fence in Chatswood, Sydney" width="1600" height="1067" loading="lazy"><figcaption>A home in Chatswood, Sydney. Photo: Brad Chapman, Unsplash</figcaption></figure>
 
   <h2>What it means for your repayments</h2>
   <p>The average new home loan in Australia is about &#36;736,000. At an interest rate of 6.38% over 30 years, that's about &#36;4,594 a month in repayments.</p>
-  <p>If a silly name took 4% off the price, you'd save about &#36;184 a month. We didn't find a reliable discount like that. But a rate half a point lower would save about &#36;238 a month. That's more than any street name could.</p>
+  <p>If a silly name took 3.5% off the price, you'd save about &#36;160 a month. We didn't find a reliable discount like that. But a rate half a point lower would save about &#36;238 a month. That's more than any street name could.</p>
 
   <h2>Why the rate matters more than the street</h2>
   <p>A home's price comes from where it is, not what the sign says. The rate is the part you can shop around.</p>
@@ -129,14 +151,15 @@
   <h2>Methodology</h2>
   <div class="hcs-small">
     <p>Hello Capital gathered 113 silly street names in December 2026, at least ten from every state and territory, using published lists, map labels and the national address file (G-NAF). Each name appears once. We picked the silliest by our own judgement.</p>
-    <p><strong>Census figures:</strong> the typical (median) monthly home loan repayment and weekly rent for each street's suburb, from the 2021 Census. Some figures are rounded by the ABS, so similar suburbs can match. Places with fewer than 50 residents have no figure. Map pins sit inside each street's suburb, not on the street itself.</p>
-    <p><strong>Price test:</strong> New South Wales Valuer General sales, 2001 to 2025. House sales of &#36;100,000 or more, with no units or part-interest sales. Each sale was compared with other sales in the same suburb and year (at least five needed). We averaged the gaps for each street, then across streets. As a check, we ran the same test on random, ordinary streets, and on reshuffled sets of our streets.</p>
+    <p><strong>Census figures:</strong> the typical (median) weekly rent and monthly home loan repayment for each street's suburb, from the 2021 Census. Rent covers all rented homes, houses and units. Some figures are rounded by the ABS, so similar suburbs can match. Places with fewer than 50 residents have no figure. Map pins sit inside each street's suburb, not on the street itself.</p>
+    <p><strong>Price test:</strong> New South Wales Valuer General sales, 2001 to 2025. House sales of &#36;100,000 or more, with no units or part-interest sales. Each sale was compared with other sales in the same suburb and year (at least five needed). We averaged the gaps for each street, then across streets. As a check, we ran the same test on thousands of random sets of ordinary streets with similar numbers of sales. Dollar figures apply a street's gap to the typical 2025 house price in its suburb, so they are rough guides, not actual sales.</p>
+    <p><strong>House prices:</strong> the median price of 2025 house sales in each suburb with at least ten sales, from the NSW Valuer General.</p>
     <p><strong>Repayments:</strong> a 6.38% rate (Reserve Bank average for new owner-occupier principal-and-interest loans, October 2026), a &#36;736,000 loan (ABS average new owner-occupier loan, September quarter 2026) and a 30-year term, which is our assumption. These are examples, not a quote or advice.</p>
-    <p><strong>Limits:</strong> prices were tested in New South Wales only, on 26 silly-named streets with enough sales. Samples are small, and which streets count as silly is a judgement call.</p>
+    <p><strong>Limits:</strong> prices were tested in New South Wales only, on 11 silly-named streets with enough sales. Samples are small, and which streets count as silly is a judgement call.</p>
     <h3>Sources</h3>
     <ul>
       <li>Property sales: NSW Valuer General, bulk property sales information, 2001 to 2025</li>
-      <li>Census figures: Australian Bureau of Statistics, 2021 Census</li>
+      <li>Census figures: Australian Bureau of Statistics, 2021 Census (suburb and state QuickStats)</li>
       <li>Loan size: Australian Bureau of Statistics, Lending Indicators, September quarter 2026</li>
       <li>Interest rate: Reserve Bank of Australia, Table F6, October 2026</li>
       <li>Street names: published lists, map labels and G-NAF</li>
