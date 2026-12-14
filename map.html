@@ -81,8 +81,8 @@ window.addEventListener("load",send);window.addEventListener("resize",send);setI
 <div class="key"><p class="keyt">Typical rent per week <span>by suburb, latest Census</span></p><div class="legend" id="legend"></div><p class="keyn">Names in blue: our 14 silliest streets.</p></div>
 <div id="stage"></div>
 <div class="tools">
-<button class="dl" id="dlpng">Download the image (PNG)</button>
-<button class="dl ghost" id="dlsvg">Download (SVG)</button>
+<button class="dl" id="dlpng">Download this map (PNG)</button>
+<button class="dl ghost" id="dlsvg">This map (SVG)</button>
 <button class="dl ghost" id="dlpa">Press image: All of Australia (PNG)</button>
 <button class="dl ghost" id="dlps">Press image: South-east (PNG)</button>
 </div>
@@ -670,12 +670,12 @@ function wrapText(text,fs,weight,maxW,fam){var words=text.split(" "),lines=[],cu
 function fname(ext){return "silliest-street-names-"+(curView=="AUS"?"australia":curView.toLowerCase())+"-map."+ext;}
 function svgStr(c){return '<?xml version="1.0" encoding="UTF-8"?>\n'+new XMLSerializer().serializeToString(c.svg);}
 function busy(b,on,txt){b.disabled=on;if(on){b.setAttribute("data-t",b.textContent);b.textContent=txt;}else b.textContent=b.getAttribute("data-t");}
-document.getElementById("dlsvg").addEventListener("click",function(){var b=this;busy(b,true,"Preparing…");setTimeout(function(){dl(fname("svg"),new Blob([svgStr(composePoster())],{type:"image/svg+xml"}));busy(b,false);},30);});
+document.getElementById("dlsvg").addEventListener("click",function(){var b=this;busy(b,true,"Preparing…");setTimeout(function(){dl(fname("svg"),new Blob([svgStr(composeImage(curView=="AUS"?"press-aus":"poster"))],{type:"image/svg+xml"}));busy(b,false);},30);});
 function pngDownload(b,mode,name,txt){busy(b,true,txt);
   setTimeout(function(){var c=composeImage(mode),img=new Image(),url=URL.createObjectURL(new Blob([svgStr(c)],{type:"image/svg+xml;charset=utf-8"}));
   img.onload=function(){var cv=document.createElement("canvas");cv.width=c.w*PSCALE;cv.height=c.h*PSCALE;var x=cv.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,cv.width,cv.height);x.drawImage(img,0,0,cv.width,cv.height);URL.revokeObjectURL(url);cv.toBlob(function(bl){dl(name,bl);busy(b,false);},"image/png");};
   img.onerror=function(){busy(b,false);};img.src=url;},30);}
-document.getElementById("dlpng").addEventListener("click",function(){pngDownload(this,"poster",fname("png"),"Preparing the image…");});
+document.getElementById("dlpng").addEventListener("click",function(){pngDownload(this,curView=="AUS"?"press-aus":"poster",fname("png"),"Preparing the image…");});
 document.getElementById("dlpa").addEventListener("click",function(){pngDownload(this,"press-aus","silliest-street-names-press-all-of-australia.png","Preparing…");});
 document.getElementById("dlps").addEventListener("click",function(){pngDownload(this,"press-se","silliest-street-names-press-south-east.png","Preparing…");});
 document.getElementById("dlcsv").addEventListener("click",function(){
