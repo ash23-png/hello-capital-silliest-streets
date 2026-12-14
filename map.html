@@ -52,6 +52,7 @@ td.n i{display:inline-block;width:11px;height:11px;border-radius:50%;border:1px 
 .footer{display:flex;justify-content:space-between;align-items:baseline;gap:12px 40px;margin-top:30px;border-top:1px solid var(--line);padding-top:14px}
 .credit{font-size:14px;color:#35406b;margin:0;max-width:860px}
 .brand{margin:0;font-size:20px;font-weight:800;letter-spacing:-.3px;color:var(--blue);white-space:nowrap}
+.brand{text-align:right}.brand a{color:inherit;text-decoration:none}.brand .url{display:block;font-size:14px;font-weight:600;letter-spacing:0;color:var(--navy)}
 @media (max-width:640px){.footer{flex-direction:column;align-items:stretch}.brand{text-align:right}}
 @media (min-width:700px){.swipe{display:none}}
 .credit small{display:block;font-size:12.5px;color:#5b6797;margin-top:4px}
@@ -77,7 +78,7 @@ window.addEventListener("load",send);window.addEventListener("resize",send);setI
 <hr class="rule">
 <div class="vrow" id="views"><span class="vlab">View</span></div>
 <p class="hint" id="hint">Pick a state for a closer look. Hover or tap a pin for details.</p>
-<div class="key"><p class="keyt">Typical home loan repayment per month <span>by suburb, 2021 Census</span></p><div class="legend" id="legend"></div></div>
+<div class="key"><p class="keyt">Typical home loan repayment per month <span>by suburb, latest Census</span></p><div class="legend" id="legend"></div></div>
 <div id="stage"></div>
 <div class="tools">
 <button class="dl" id="dlpng">Download the image (PNG)</button>
@@ -94,7 +95,7 @@ window.addEventListener("load",send);window.addEventListener("resize",send);setI
 <p class="note swipe">Swipe the table sideways to see the figures.</p><div class="tablewrap"><table id="tbl"><thead><tr id="thead"></tr></thead><tbody></tbody></table></div>
 <p class="note" id="count"></p>
 
-<div class="footer"><p class="credit">Sources: Australian Bureau of Statistics, 2021 Census. State outlines: Natural Earth. Suburb positions: ABS 2021 suburb boundaries. Pins mark each street’s suburb, not the street itself. Map idea: the place-name maps of Strumpshaw, Tincleton &amp; Giggleswick.</p><p class="brand">Hello Capital</p></div>
+<div class="footer"><p class="credit"><strong style="color:var(--blue);font-weight:800">Source: Hello Capital.</strong> Data: Australian Bureau of Statistics, 2021 Census. State outlines: Natural Earth. Suburb positions: ABS 2021 suburb boundaries. Pins mark each street’s suburb, not the street itself. Map idea: the place-name maps of Strumpshaw, Tincleton &amp; Giggleswick.</p><p class="brand"><a href="https://www.hellocapital.com.au" target="_blank" rel="noopener">Hello Capital</a><span class="url">hellocapital.com.au</span></p></div>
 </div>
 <div id="tip"></div>
 <svg id="meas" width="10" height="10" style="position:absolute;left:-9999px;top:0;visibility:hidden"></svg>
@@ -460,7 +461,7 @@ function buildPanel(sp){
   return {svg:s,w:W,h:H,res:res,items:items,pts:pts,obst:obst,rr:rr,names:nameRects.length,detached:detached};
 }
 function pick(d){q.value=d.street;stSel="ALL";syncPills();render();document.getElementById("find").scrollIntoView({behavior:"smooth"});}
-function tip(e,d){tipEl.innerHTML="<b>"+d.street+"</b><br>"+d.suburb+", "+d.state+"<br>Home loan: "+(d.mort==null?"no Census figure":money(d.mort)+" a month")+"<br>Rent: "+(d.rent==null?"no Census figure":money(d.rent)+" a week")+"<br><span style=\"opacity:.75\">Suburb figures, 2021 Census</span>"+(d.gag?"<br><i>"+d.gag+"</i>":"");tipEl.style.display="block";tipEl.style.left=Math.max(6,Math.min(e.clientX+14,window.innerWidth-276))+"px";tipEl.style.top=(e.clientY+16)+"px";}
+function tip(e,d){tipEl.innerHTML="<b>"+d.street+"</b><br>"+d.suburb+", "+d.state+"<br>Home loan: "+(d.mort==null?"no Census figure":money(d.mort)+" a month")+"<br>Rent: "+(d.rent==null?"no Census figure":money(d.rent)+" a week")+"<br><span style=\"opacity:.75\">Suburb figures, latest Census</span>"+(d.gag?"<br><i>"+d.gag+"</i>":"");tipEl.style.display="block";tipEl.style.left=Math.max(6,Math.min(e.clientX+14,window.innerWidth-276))+"px";tipEl.style.top=(e.clientY+16)+"px";}
 function hl(name){
   document.querySelectorAll("tr.hl").forEach(function(r){r.classList.remove("hl");});
   for(var k in dotEls)dotEls[k].forEach(function(c){c.setAttribute("r",c.getAttribute("data-r"));});
@@ -616,7 +617,7 @@ function render(){
     tr.addEventListener("mouseenter",function(){(dotEls[d.street]||[]).forEach(function(c){c.setAttribute("r",(+c.getAttribute("data-r"))*1.6);});});
     tr.addEventListener("mouseleave",function(){(dotEls[d.street]||[]).forEach(function(c){c.setAttribute("r",c.getAttribute("data-r"));});});
     tb.appendChild(tr);});
-  document.getElementById("count").textContent="Showing "+list.length+" of "+DATA.length+" streets. Figures are for the whole suburb, from the 2021 Census. n/a: no Census figure for this suburb.";
+  document.getElementById("count").textContent="Showing "+list.length+" of "+DATA.length+" streets. Figures are for the whole suburb, from the latest Census. n/a: no Census figure for this suburb.";
 }
 lastW=window.innerWidth;render();go("AUS");
 
@@ -640,17 +641,23 @@ function composeImage(mode){
   /* one legend */
   var lfs=poster?21:20,ly=y+Math.round(lfs*2.6),lt="Typical home loan repayment per month",lx=pad;
   T({x:lx,y:ly,"font-size":lfs,"font-weight":800,fill:NAVY},lt);lx+=tw(lt,lfs,800,"normal",SANS)+10;
-  T({x:lx,y:ly,"font-size":lfs-1,fill:"#5b6797"},"by suburb, 2021 Census");
-  var items=legendItems(),iw=items.map(function(l){return 30+tw(l.label,lfs,600,"normal",SANS)+30;}),tot=iw.reduce(function(a,b){return a+b;},0),startX=lx+tw("by suburb, 2021 Census",lfs-1,400,"normal",SANS)+44;
+  T({x:lx,y:ly,"font-size":lfs-1,fill:"#5b6797"},"by suburb, latest Census");
+  var items=legendItems(),iw=items.map(function(l){return 30+tw(l.label,lfs,600,"normal",SANS)+30;}),tot=iw.reduce(function(a,b){return a+b;},0),startX=lx+tw("by suburb, latest Census",lfs-1,400,"normal",SANS)+44;
   if(startX+tot>PW-pad){ly+=Math.round(lfs*1.9);startX=pad;}
   lx=startX;items.forEach(function(l,i){el("circle",{cx:lx+10,cy:ly-lfs*0.32,r:lfs*0.5,fill:l.fill,stroke:l.stroke,"stroke-width":l.dash?1.8:1.5,"stroke-dasharray":l.dash?"2.8 2.2":"none"},root);
     T({x:lx+30,y:ly,"font-size":lfs,"font-weight":600,fill:NAVY},l.label);lx+=iw[i];});
   /* sources, small */
-  var src="Sources: Australian Bureau of Statistics, 2021 Census. State outlines: Natural Earth. Suburb positions: ABS 2021 suburb boundaries. Pins mark each street’s suburb, not the street itself. Map idea: the place-name maps of Strumpshaw, Tincleton & Giggleswick.";
-  var bfs=lfs+2,bw2=tw("Hello Capital",bfs,800,"normal",SANS);
-  var sfs2=poster?16:15,sl=wrapText(src,sfs2,400,inner-bw2-60,SANS),sy=ly+Math.round(sfs2*3.2);
-  T({x:PW-pad,y:sy+(sl.length-1)*Math.round(sfs2*1.4),"text-anchor":"end","font-size":bfs,"font-weight":800,"letter-spacing":-.3,fill:BLUE},"Hello Capital");sl.forEach(function(l,i){T({x:pad,y:sy+i*Math.round(sfs2*1.4),"font-size":sfs2,fill:"#6a7398"},l);});
-  var PH=sy+(sl.length-1)*Math.round(sfs2*1.4)+Math.round(pad*0.8);
+  var src="Source: Hello Capital. Data: Australian Bureau of Statistics, 2021 Census. State outlines: Natural Earth. Suburb positions: ABS 2021 suburb boundaries. Pins mark each street’s suburb, not the street itself. Map idea: the place-name maps of Strumpshaw, Tincleton & Giggleswick.";
+  var bfs=lfs+2,ufs=lfs-2,URL_TXT="hellocapital.com.au",bw2=Math.max(tw("Hello Capital",bfs,800,"normal",SANS),tw(URL_TXT,ufs,600,"normal",SANS));
+  var sfs2=poster?16:15,sl=wrapText(src,sfs2,400,inner-bw2-80,SANS),sy=ly+Math.round(sfs2*3.2);
+  var lastY=Math.max(sy+(sl.length-1)*Math.round(sfs2*1.4),sy+Math.round(bfs*1.25));
+  T({x:PW-pad,y:lastY-Math.round(ufs*1.35),"text-anchor":"end","font-size":bfs,"font-weight":800,"letter-spacing":-.3,fill:BLUE},"Hello Capital");
+  T({x:PW-pad,y:lastY,"text-anchor":"end","font-size":ufs,"font-weight":600,fill:NAVY},URL_TXT);
+  var SRC_LEAD="Source: Hello Capital.";
+  sl.forEach(function(l,i){var yy=sy+i*Math.round(sfs2*1.4);
+    if(i==0&&l.indexOf(SRC_LEAD)==0){var te=el("text",{x:pad,y:yy,"font-size":sfs2,fill:"#6a7398"},root);el("tspan",{"font-weight":800,fill:BLUE},te,SRC_LEAD);el("tspan",{},te,l.slice(SRC_LEAD.length));}
+    else T({x:pad,y:yy,"font-size":sfs2,fill:"#6a7398"},l);});
+  var PH=lastY+Math.round(pad*0.8);
   if(!poster)PH=Math.max(PH,1200);
   root.setAttribute("width",PW);root.setAttribute("height",PH);root.setAttribute("viewBox","0 0 "+PW+" "+PH);bg.setAttribute("width",PW);bg.setAttribute("height",PH);
   return {svg:root,w:PW,h:PH};
