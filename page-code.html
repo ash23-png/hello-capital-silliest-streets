@@ -1,0 +1,350 @@
+<!-- ===== START OF PAGE BLOCK: paste everything from here to "END OF PAGE BLOCK" into the page ===== -->
+<style>
+.hcs{--navy:#0b1445;--blue:#2563eb;--pale:#e9effd;--yellow:#ffc94a;--line:#d6e0f8;--body:#2c3557;--muted:#3f4a73;--hcs-x:0px;
+  max-width:800px;margin:0 auto;padding:0 16px 64px;color:var(--body);font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased;overflow-wrap:break-word}
+.hcs *{box-sizing:border-box}
+.hcs h1,.hcs h2,.hcs h3,.hcs h4{color:var(--navy);margin:0;letter-spacing:-.01em;text-wrap:balance}
+.hcs p{margin:0 0 16px}
+.hcs ul,.hcs ol{margin:0 0 18px;padding-left:20px}
+.hcs li{margin:0 0 8px}
+.hcs li::marker{color:var(--blue)}
+.hcs strong,.hcs b{color:var(--navy);font-weight:700}
+.hcs a{color:var(--blue);text-decoration:underline;text-underline-offset:2px}
+.hcs a:focus-visible,.hcs button:focus-visible,.hcs input:focus-visible,.hcs select:focus-visible,.hcs [tabindex]:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.hcs [id]{scroll-margin-top:96px}
+.hcs .hcs-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+/* opening */
+.hcs .hcs-kicker{display:inline-block;margin:36px 0 18px;padding:5px 11px;border-radius:6px;background:var(--yellow);font-size:12.5px;line-height:1.3;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--navy)}
+.hcs h1{font-size:clamp(36px,6.6vw,60px);line-height:1.03;font-weight:800;letter-spacing:-.03em;margin:0 0 20px}
+.hcs h1 span{display:block;color:var(--blue);font-size:.5em;line-height:1.2;margin-top:12px;letter-spacing:-.015em}
+.hcs .hcs-lede{font-size:clamp(21px,2.6vw,25px);line-height:1.35;font-weight:700;color:var(--navy);margin:0 0 24px}
+.hcs .hcs-lede span{background:linear-gradient(transparent 60%,var(--yellow) 60%,var(--yellow) 92%,transparent 92%);-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.hcs .hcs-intro{font-size:18px}
+/* wide strips: grow past the column only into real room (see the script below); otherwise stay inside it */
+.hcs .hcs-wide{width:calc(100% + 2 * var(--hcs-x));max-width:none;margin-left:calc(-1 * var(--hcs-x));margin-right:0}
+.hcs .hcs-photo{margin:28px 0 32px}
+.hcs .hcs-photo img{display:block;width:100%;height:auto;border-radius:16px}
+.hcs .hcs-banner img{aspect-ratio:21/9;object-fit:cover;object-position:50% 62%}
+.hcs .hcs-photo.hcs-wide{margin-left:calc(-1 * var(--hcs-x));margin-right:0}
+.hcs .hcs-photo figcaption{margin-top:8px;font-size:13px;line-height:1.45;color:#4a5266}
+/* headings and rhythm */
+.hcs h2{font-size:clamp(27px,4.2vw,36px);line-height:1.12;font-weight:800;letter-spacing:-.025em;margin:64px 0 16px}
+.hcs h2::before{content:"";display:block;width:56px;height:6px;border-radius:3px;background:var(--yellow);margin-bottom:18px}
+.hcs h3{font-size:21px;line-height:1.25;font-weight:800;margin:32px 0 14px}
+.hcs .hcs-dek{font-size:18px;color:var(--muted);margin:0 0 8px}
+/* jump row */
+.hcs .hcs-jump{display:flex;flex-wrap:wrap;align-items:center;gap:8px 8px;margin:8px 0 0}
+.hcs .hcs-jump p{margin:0 4px 0 0;font-size:13px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.hcs .hcs-jump ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.hcs .hcs-jump li{margin:0}
+.hcs .hcs-jump a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:22px;background:var(--pale);color:var(--navy);font-size:15px;font-weight:700;text-decoration:none;white-space:nowrap}
+.hcs .hcs-jump a:hover{background:var(--line)}
+/* what we did: short method box */
+.hcs .hcs-did{margin:36px 0 0;padding:22px 24px 24px;border:1px solid var(--line);border-radius:16px}
+.hcs .hcs-did h2{font-size:22px;line-height:1.2;letter-spacing:-.01em;margin:0 0 4px}
+.hcs .hcs-did h2::before{display:none}
+.hcs .hcs-steps{list-style:none;padding:0;margin:8px 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;counter-reset:hcsstep}
+.hcs .hcs-steps li{margin:0;padding-top:14px;border-top:1px solid var(--line);font-size:15.5px;line-height:1.55;counter-increment:hcsstep}
+.hcs .hcs-steps li::before{content:counter(hcsstep);display:flex;align-items:center;justify-content:center;width:32px;height:32px;margin:0 0 10px;border-radius:50%;background:var(--navy);color:var(--yellow);font-weight:800;font-size:16px}
+.hcs .hcs-steps li strong{display:block;font-size:16.5px;line-height:1.3;margin-bottom:4px}
+/* what we found: tiles */
+.hcs .hcs-findings{list-style:none;padding:0;margin:8px 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.hcs .hcs-findings li{margin:0;padding:22px 22px 20px;background:var(--pale);border-radius:16px;font-size:16px;line-height:1.55}
+.hcs .hcs-findings li strong{display:block;font-size:20px;line-height:1.2;letter-spacing:-.01em;margin-bottom:8px}
+.hcs .hcs-findings li.hcs-key{background:var(--navy);color:#fff}
+.hcs .hcs-findings li.hcs-key strong{color:var(--yellow);font-size:30px}
+/* map, with tap/click to zoom */
+.hcs .hcs-map{margin:40px 0 0}
+.hcs .hcs-map.hcs-wide{width:max(100%,min(100% + 2 * var(--hcs-x),(100vh - 48px) * 1.143));margin-left:calc(50% - max(50%,min(50% + var(--hcs-x),(100vh - 48px) * .5715)))}
+.hcs .hcs-map a{display:block;position:relative;border-radius:16px;text-decoration:none}
+.hcs .hcs-map img{display:block;width:100%;height:auto;border-radius:16px;box-shadow:0 1px 2px rgba(11,20,69,.08),0 12px 40px rgba(11,20,69,.10)}
+.hcs .hcs-zoom{position:absolute;right:12px;bottom:12px;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px 0 12px;border-radius:22px;background:var(--navy);color:#fff;font-size:15px;font-weight:700;box-shadow:0 2px 10px rgba(11,20,69,.28)}
+.hcs .hcs-zoom svg{flex:none}
+.hcs .hcs-zoom .hcs-zc{display:none}
+@media (hover:hover) and (pointer:fine) and (min-width:641px){.hcs .hcs-zoom .hcs-zt{display:none}.hcs .hcs-zoom .hcs-zc{display:inline}.hcs .hcs-map a:hover .hcs-zoom{background:var(--blue)}}
+.hcs .hcs-map figcaption{text-align:center}
+/* full-size map viewer (added to the page only when opened) */
+.hcs.hcs-lb{position:fixed;inset:0;z-index:2147483000;max-width:none;margin:0;padding:0;background:#0b1445;display:flex;flex-direction:column}
+.hcs.hcs-lb[hidden]{display:none}
+.hcs .hcs-lb-s{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;cursor:grab;touch-action:pan-x pan-y pinch-zoom}
+.hcs .hcs-lb-s.hcs-drag{cursor:grabbing}
+.hcs .hcs-lb-s img{display:block;width:min(2400px,max(1700px,180vw));max-width:none;height:auto;user-select:none;-webkit-user-drag:none}
+.hcs .hcs-lb-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:#0b1445}
+.hcs .hcs-lb-hint{color:#fff;font-size:14px}
+.hcs .hcs-lb-x{font:inherit;font-size:16px;font-weight:800;min-height:48px;min-width:96px;padding:0 20px;border:0;border-radius:24px;background:var(--yellow);color:var(--navy);cursor:pointer}
+/* ranked streets: tight cards, rent always on the bottom row */
+.hcs .hcs-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0 0 8px}
+.hcs .hcs-card{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:14px;padding:16px 18px 14px;background:#fff}
+.hcs .hcs-card h4{display:grid;grid-template-columns:auto 1fr;column-gap:12px;align-items:center;font-size:19px;line-height:1.2;font-weight:800;margin:0 0 8px}
+.hcs .hcs-card h4 .hcs-loc{grid-column:2;font-size:12.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-top:3px}
+.hcs .hcs-card .hcs-rank{grid-row:1 / span 2;display:inline-flex;align-items:center;justify-content:center;min-width:34px;height:34px;padding:0 6px;border-radius:17px;background:var(--navy);color:#fff;font-size:15px;font-weight:800}
+.hcs .hcs-card p{font-size:15.5px;line-height:1.5;margin:0 0 12px}
+.hcs .hcs-card .hcs-fig{margin:auto 0 0;padding-top:10px;border-top:1px solid var(--line);display:flex;align-items:baseline;justify-content:space-between;gap:10px;font-size:13.5px;line-height:1.35;color:var(--muted)}
+.hcs .hcs-card .hcs-fig .hcs-yr{font-size:12px;white-space:nowrap}
+.hcs .hcs-card .hcs-fig .hcs-big{flex:none;font-size:19px;font-weight:800;letter-spacing:-.2px;color:var(--navy);white-space:nowrap}
+.hcs .hcs-cards.hcs-top4 .hcs-card{background:var(--pale);border-color:var(--pale);padding:20px 22px 16px}
+.hcs .hcs-cards.hcs-top4 .hcs-card h4{font-size:23px}
+.hcs .hcs-cards.hcs-top4 .hcs-rank{min-width:44px;height:44px;border-radius:22px;background:var(--yellow);color:var(--navy);font-size:19px}
+.hcs .hcs-cards.hcs-top4 .hcs-card p{font-size:16.5px}
+.hcs .hcs-cards.hcs-top4 .hcs-fig{border-top-color:#c9d6f6}
+.hcs .hcs-cards.hcs-top4 .hcs-fig .hcs-big{font-size:21px}
+/* more picks */
+.hcs .hcs-picks{list-style:none;padding:0;margin:4px 0 16px;border-top:1px solid var(--line)}
+.hcs .hcs-picks li{margin:0;padding:12px 0;border-bottom:1px solid var(--line)}
+.hcs .hcs-picks li strong{display:inline-block;min-width:190px}
+/* find your street */
+.hcs .hcs-find{margin-top:18px}
+.hcs .hcs-fctl{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 12px}
+.hcs .hcs-fctl input,.hcs .hcs-fctl select{font:inherit;font-size:16px;min-height:48px;padding:10px 12px;border:1.5px solid #9fb2e6;border-radius:10px;color:var(--navy);background:#fff}
+.hcs .hcs-fctl input{flex:3 1 220px}.hcs .hcs-fctl select{flex:1 1 160px}
+.hcs .hcs-tw{max-height:min(520px,68vh);overflow:auto;border:1px solid var(--line);border-radius:12px;background:#fff}
+.hcs .hcs-tw table{width:100%;border-collapse:collapse;font-size:15px}
+.hcs .hcs-tw th{position:sticky;top:0;z-index:1;background:var(--pale);text-align:left;padding:10px 12px;font-size:12px;line-height:1.3;text-transform:uppercase;letter-spacing:.03em;color:var(--navy);box-shadow:0 1px 0 var(--line)}
+.hcs .hcs-tw td{padding:10px 12px;border-top:1px solid var(--line);vertical-align:top}
+.hcs .hcs-tw tbody tr:first-child td{border-top:0}
+.hcs .hcs-tw tr:hover td{background:#f6f8fe}
+.hcs .hcs-tw td b{display:block;color:var(--navy)}
+.hcs .hcs-tw td span{display:block;font-size:13.5px;color:var(--muted)}
+.hcs .hcs-tw th:not(:first-child),.hcs .hcs-tw td.n{text-align:right}
+.hcs .hcs-tw th:not(:first-child){white-space:nowrap}
+.hcs .hcs-tw td.n{white-space:nowrap;font-variant-numeric:tabular-nums}
+.hcs .hcs-fnote{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 14px;font-size:14px;color:var(--muted);margin:10px 0 0}
+.hcs .hcs-fnote a{display:inline-flex;align-items:center;min-height:48px;padding:0 16px;border:1.5px solid var(--blue);border-radius:10px;font-weight:700;text-decoration:none}
+.hcs .hcs-fnote a:hover{background:var(--pale)}
+/* does a silly name cost you */
+.hcs .hcs-answer{list-style:none;padding:4px 0 4px 22px;margin:8px 0 28px;border-left:6px solid var(--yellow)}
+.hcs .hcs-answer li{margin:0 0 10px}.hcs .hcs-answer li:last-child{margin:0}
+.hcs .hcs-answer li:first-child{font-size:20px;line-height:1.4;color:var(--navy)}
+.hcs .hcs-swing{list-style:none;padding:0;margin:0 0 20px;border-top:1px solid var(--line)}
+.hcs .hcs-swing li{margin:0;padding:12px 0;border-bottom:1px solid var(--line)}
+.hcs .hcs-swing li strong{display:block}
+.hcs .hcs-chart{margin:36px 0 0;padding:24px 24px 18px;border:1px solid var(--line);border-radius:16px;background:#fff;box-shadow:0 1px 2px rgba(11,20,69,.05),0 8px 24px rgba(11,20,69,.06)}
+.hcs .hcs-chart h3{margin:0 0 8px}
+.hcs .hcs-chart > p{font-size:15px;color:var(--muted)}
+.hcs .hcs-prices{list-style:none;margin:14px 0 6px;padding:0}
+.hcs .hcs-prices li{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1.4fr) 108px;gap:12px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line);margin:0}
+.hcs .hcs-prices li:last-child{border-bottom:0}
+.hcs .hcs-pl{font-size:14.5px;line-height:1.3;color:var(--muted)}.hcs .hcs-pl b{display:block;font-size:15.5px;color:var(--navy)}
+.hcs .hcs-pb{position:relative;height:12px;background:var(--pale);border-radius:6px}
+.hcs .hcs-pb i{display:block;height:100%;background:var(--blue);border-radius:6px}
+.hcs .hcs-ref{position:absolute;top:-5px;bottom:-5px;width:0;border-left:2px dashed var(--navy)}
+.hcs .hcs-pv{white-space:nowrap;font-weight:800;color:var(--navy);font-size:15.5px;text-align:right;min-width:78px;font-variant-numeric:tabular-nums}
+.hcs .hcs-pnote{font-size:14px;color:var(--muted);margin:10px 0 0}
+.hcs .hcs-pnote .hcs-key-line{display:inline-block;width:0;height:14px;margin:0 10px -2px 2px;border-left:2px dashed var(--navy)}
+/* pull quote */
+.hcs blockquote{margin:56px 0;padding:6px 0 6px 28px;border-left:6px solid var(--yellow);background:none;color:var(--navy)}
+.hcs blockquote p{margin:0 0 14px;font-size:clamp(22px,3vw,28px);line-height:1.32;font-weight:700;letter-spacing:-.015em}
+.hcs blockquote cite{display:block;font-style:normal;font-size:13px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--blue)}
+/* call to action: a clear panel, not an ad */
+.hcs .hcs-cta{margin:24px 0 0;padding:26px 28px;border-radius:16px;background:var(--pale);border-top:6px solid var(--yellow);color:var(--navy);font-size:18px;line-height:1.6}
+.hcs .hcs-cta p{margin:0}
+.hcs .hcs-cta a{color:var(--navy);font-weight:800;text-decoration-color:var(--blue);text-decoration-thickness:2px;text-underline-offset:4px}
+.hcs .hcs-cta a:hover{color:var(--blue)}
+/* methodology */
+.hcs .hcs-small{font-size:14.5px;line-height:1.6;color:var(--muted)}
+.hcs .hcs-small li{margin:0 0 4px}
+.hcs .hcs-small h3{font-size:17px;margin:28px 0 10px}
+@media (max-width:760px){
+  .hcs .hcs-steps{grid-template-columns:1fr;gap:0}
+  .hcs .hcs-steps li{display:grid;grid-template-columns:32px 1fr;column-gap:14px;padding:12px 0;font-size:15.5px}
+  .hcs .hcs-steps li::before{grid-row:1 / span 2;margin:0}
+  .hcs .hcs-steps li strong{display:inline}
+}
+@media (max-width:640px){
+  .hcs{font-size:16.5px}
+  .hcs .hcs-kicker{margin-top:24px}
+  .hcs .hcs-intro{font-size:17px}
+  .hcs h2{margin-top:48px}
+  .hcs h2::before{margin-bottom:14px}
+  .hcs .hcs-photo{margin:22px 0 26px}
+  .hcs .hcs-photo img,.hcs .hcs-map img{border-radius:12px}
+  .hcs .hcs-banner img{aspect-ratio:16/9}
+  .hcs .hcs-did{padding:18px 16px 8px}
+  .hcs .hcs-findings{grid-template-columns:1fr;gap:10px}
+  .hcs .hcs-findings li{padding:16px 18px}
+  .hcs .hcs-findings li strong{font-size:18px;margin-bottom:6px}
+  .hcs .hcs-findings li.hcs-key strong{font-size:26px}
+  .hcs .hcs-map{margin-top:28px}
+  .hcs .hcs-zoom{right:8px;bottom:8px}
+  .hcs .hcs-cards{grid-template-columns:1fr;gap:10px}
+  .hcs .hcs-card{padding:12px 14px}
+  .hcs .hcs-cards.hcs-top4 .hcs-card{padding:16px 16px 12px}
+  .hcs .hcs-card h4{font-size:18px;margin-bottom:6px}
+  .hcs .hcs-cards.hcs-top4 .hcs-card h4{font-size:21px}
+  .hcs .hcs-card p{margin-bottom:8px}
+  .hcs .hcs-picks li strong{display:block;min-width:0}
+  .hcs .hcs-tw th,.hcs .hcs-tw td{padding:9px 10px}
+  .hcs .hcs-tw th:not(:first-child){white-space:normal;width:104px}
+  .hcs .hcs-chart{padding:18px 16px 12px}
+  .hcs .hcs-prices li{grid-template-columns:1fr auto;gap:4px 12px}
+  .hcs .hcs-pb{grid-column:1 / -1;order:3;height:10px}
+  .hcs blockquote{margin:44px 0;padding-left:20px}
+  .hcs .hcs-cta{padding:20px 18px;font-size:17px}
+}
+</style>
+
+<article class="hcs">
+  <p class="hcs-kicker">Hello Capital study</p>
+  <h1>Australia's silliest street names<span class="hcs-sr">:</span> <span>and does a silly name make a home cheaper?</span></h1>
+  <p class="hcs-lede"><span>No, a silly name doesn't make a home cheaper.</span></p>
+
+  <figure class="hcs-photo hcs-wide hcs-banner"><img src="https://ash23-png.github.io/hello-capital-silliest-streets/silliest-streets-photo-brisbane-street.jpg" alt="A quiet suburban street in Brisbane lined with purple jacaranda trees at sunset" width="1600" height="1067" fetchpriority="high"><figcaption>A jacaranda-lined street in Brisbane. Photo: Samantha Gilmore, Unsplash</figcaption></figure>
+
+  <div class="hcs-intro">
+  <p>We checked 25 years of home sales in New South Wales. Homes on the typical silly-named street sold for about 3.5% less than other homes in the same suburb. But ordinary streets vary by more than that, so the name isn't what sets the price.</p>
+  <p>At <a href="https://www.hellocapital.com.au">Hello Capital</a>, we help Australians pay less for their home loan. We compare more than 90 lenders and make them fight for your business. So we spend a lot of time thinking about what a home really costs, and what changes it.</p>
+  <p>That's why Drop Bear Lane, Titwobble Lane and Vegemite Way caught our eye. Can a funny name on the street sign knock money off a home? We set out to find out.</p>
+  </div>
+
+  <nav class="hcs-jump" aria-label="Jump to a section"><p>Jump to</p><ul role="list">
+    <li><a href="#hcs-map">Map</a></li><li><a href="#hcs-top">Top 14</a></li><li><a href="#hcs-find">Find your street</a></li><li><a href="#hcs-method">Methodology</a></li>
+  </ul></nav>
+
+  <section class="hcs-did" aria-labelledby="hcs-did-h">
+  <h2 id="hcs-did-h">What we did</h2>
+  <ol class="hcs-steps" role="list">
+    <li><strong>We found 113 of Australia's silliest street names,</strong> at least ten in every state and territory.</li>
+    <li><strong>We put them all on one map,</strong> and in a table with what renters in each street's suburb typically pay each week, from the latest Census. It's the suburb's figure, not the street's.</li>
+    <li><strong>We checked if a silly name makes a home cheaper,</strong> using real home sales in New South Wales. We compared each sale on a silly-named street with other sales in the same suburb, and looked up recent house prices there.</li>
+  </ol>
+  </section>
+
+  <h2 id="hcs-found">What we found</h2>
+  <ul class="hcs-findings" role="list">
+    <li><strong>No real discount:</strong> homes on the typical silly street in New South Wales sold for about 3.5% less than their neighbours. Groups of ordinary streets often swing further than that by chance.</li>
+    <li><strong>Same silliness, opposite results:</strong> Kissing Point Road, a busy main road, sat about 14% below the rest of Turramurra, roughly &#36;460,000 less on a typical house there. Yowie Avenue sat about 14% above the rest of Caringbah South, roughly &#36;340,000 more.</li>
+    <li><strong>Silly names at every price:</strong> in New South Wales, typical house prices run from about &#36;290,000 in Coonabarabran, home of Bingie Grumble Road, to about &#36;3.4 million in Turramurra.</li>
+    <li class="hcs-key"><strong>&#36;238 a month:</strong> a half-point lower interest rate would save about &#36;238 a month on the average new home loan. A 3.5% lower price would save about &#36;160. The rate beats the name.</li>
+  </ul>
+
+  <figure class="hcs-photo hcs-map hcs-wide" id="hcs-map"><a id="hcs-maplink" href="https://ash23-png.github.io/hello-capital-silliest-streets/silliest-street-names-map-full.jpg" target="_blank" rel="noopener"><img src="https://ash23-png.github.io/hello-capital-silliest-streets/silliest-street-names-map.jpg" alt="Map of Australia showing all 113 silly street names, state by state, including Drop Bear Lane, Vegemite Way, Titwobble Lane and Bogan Place" width="1600" height="1400"><span class="hcs-zoom"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M15.5 15.5 21 21M10.5 7.5v6M7.5 10.5h6" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg><span class="hcs-zt">Tap to zoom</span><span class="hcs-zc">Click to zoom</span></span></a><figcaption>All 113 streets, state by state. Tap or click the map to see it full size.</figcaption></figure>
+
+  <h2 id="hcs-top">Australia's 14 silliest streets</h2>
+  <p class="hcs-dek">Our ranking, from silliest down.</p>
+  <h3>Our top four</h3>
+  <div class="hcs-cards hcs-top4">
+    <div class="hcs-card"><h4><b class="hcs-rank">1</b><span class="hcs-nm">Drop Bear Lane</span><span class="hcs-loc">Moore Creek, NSW</span></h4><p>Look up. Look way up.</p><p class="hcs-fig"><span class="hcs-fl">Typical rent in Moore Creek <span class="hcs-yr">(2021 Census)</span></span><b class="hcs-big">&#36;450 a week</b></p></div><div class="hcs-card"><h4><b class="hcs-rank">2</b><span class="hcs-nm">Dodgy Drive</span><span class="hcs-loc">Andamooka, SA</span></h4><p>We'd check the brakes.</p><p class="hcs-fig"><span class="hcs-fl">Typical rent in Andamooka <span class="hcs-yr">(2021 Census)</span></span><b class="hcs-big">&#36;150 a week</b></p></div><div class="hcs-card"><h4><b class="hcs-rank">3</b><span class="hcs-nm">Titwobble Lane</span><span class="hcs-loc">Wedderburn, VIC</span></h4><p>Try saying it three times fast.</p><p class="hcs-fig"><span class="hcs-fl">Typical rent in Wedderburn <span class="hcs-yr">(2021 Census)</span></span><b class="hcs-big">&#36;174 a week</b></p></div><div class="hcs-card"><h4><b class="hcs-rank">4</b><span class="hcs-nm">Vegemite Way</span><span class="hcs-loc">Port Melbourne, VIC</span></h4><p>The most Australian address in the study. Rents in Port Melbourne run nearly half above Victoria's typical rent.</p><p class="hcs-fig"><span class="hcs-fl">Typical rent in Port Melbourne <span class="hcs-yr">(2021 Census)</span></span><b class="hcs-big">&#36;540 a week</b></p></div>
+  </div>
+  <h3>Numbers 5 to 14</h3>
+  <div class="hcs-cards">
+    <div class="hcs-card"><h4><b class="hcs-rank">5</b><span class="hcs-nm">Curly Dick Road</span><span class="hcs-loc">Meadow Flat, NSW</span></h4><p>A road made for double takes.</p><p class="hcs-fig"><span class="hcs-fl">Typical rent in Meadow Flat <span class="hcs-yr">(2021 Census)</span></span><b class="hcs-big">&#36;323 a week</b></p></div><div class="hcs-card"><h4><b class="hcs-rank">6</b><span class="hcs-nm">Dirty Butter Creek Road</span><span class="hcs-loc">Araluen, NSW</span></h4><p>Sounds like something that went wrong at breakfast.</p><p class="hcs-fig"><span class="hcs-fl">Typical rent in Araluen <span class="hcs-yr">(2021 Census)</span></span><b class="hcs-big">&#36;225 a week</b></p></div><div class="hcs-card"><h4><b class="hcs-rank">7</b><span class="hcs-nm">Bum Bum Creek Road</span><span class="hcs-loc">Emu Creek, QLD</span></h4><p>Said twice, for emphasis.</p><p class="hcs-fig"><span class="hcs-fl">Typical rent in Emu Creek <span class="hcs-yr">(2021 Census)</span></span><b class="hcs-big">&#36;260 a week</b></p></div><div class="hcs-card"><h4><b class="hcs-rank">8</b><span class="hcs-nm">Costalot Street</span><span class="hcs-loc">Oxley, QLD</span></h4><p>Does it? Oxley's typical rent is about 10% above Queensland's.</p><p class="hcs-fig"><span class="hcs-fl">Typical rent in Oxley <span class="hcs-yr">(2021 Census)</span></span><b class="hcs-big">&#36;400 a week</b></p></div><div class="hcs-card"><h4><b class="hcs-rank">9</b><span class="hcs-nm">Uranus Avenue</span><span class="hcs-loc">Seven Hills, QLD</span></h4><p>Rents in Seven Hills are almost out of this world: nearly a quarter above Queensland's typical rent.</p><p class="hcs-fig"><span class="hcs-fl">Typical rent in Seven Hills <span class="hcs-yr">(2021 Census)</span></span><b class="hcs-big">&#36;450 a week</b></p></div><div class="hcs-card"><h4><b class="hcs-rank">10</b><span class="hcs-nm">Stinky Creek Road</span><span class="hcs-loc">Tiatukia, SA</span></h4><p>Hold your nose.</p><p class="hcs-fig"><span class="hcs-fl">Typical rent in Tiatukia <span class="hcs-yr">(2021 Census)</span></span><b class="hcs-big">&#36;320 a week</b></p></div><div class="hcs-card"><h4><b class="hcs-rank">11</b><span class="hcs-nm">Rubbish Tip Road</span><span class="hcs-loc">Rhynie, SA</span></h4><p>Not the address you'd put on a wedding invitation.</p><p class="hcs-fig"><span class="hcs-fl">Typical rent in Rhynie <span class="hcs-yr">(2021 Census)</span></span><b class="hcs-big">&#36;200 a week</b></p></div><div class="hcs-card"><h4><b class="hcs-rank">12</b><span class="hcs-nm">Busty Road</span><span class="hcs-loc">Apollo Bay, VIC</span></h4><p>Say it with a straight face.</p><p class="hcs-fig"><span class="hcs-fl">Typical rent in Apollo Bay <span class="hcs-yr">(2021 Census)</span></span><b class="hcs-big">&#36;300 a week</b></p></div><div class="hcs-card"><h4><b class="hcs-rank">13</b><span class="hcs-nm">Pooh Corner Lane</span><span class="hcs-loc">Freeburgh, VIC</span></h4><p>A very good place for honey. We hope.</p><p class="hcs-fig"><span class="hcs-fl">Typical rent in Freeburgh <span class="hcs-yr">(2021 Census)</span></span><b class="hcs-big">&#36;350 a week</b></p></div><div class="hcs-card"><h4><b class="hcs-rank">14</b><span class="hcs-nm">Struggle Street</span><span class="hcs-loc">Xantippe, WA</span></h4><p>Too few people live here for Census figures.</p></div>
+  </div>
+
+  <h2>More picks from Tasmania, the NT and the ACT</h2>
+  <ul class="hcs-picks" role="list">
+    <li><strong>Tasmania:</strong> Blubber Head Road, Dover, and Dafts Road, Lietinna</li>
+    <li><strong>Northern Territory:</strong> Fong Ding Road, Humpty Doo, and Dick Ward Drive, Fannie Bay</li>
+    <li><strong>ACT:</strong> Bogan Place, Kaleen</li>
+  </ul>
+  <p>The ACT and Northern Territory had fewer silly names to choose from, so their picks are milder.</p>
+
+  <h2 id="hcs-find">Find your street</h2>
+  <p class="hcs-dek">Search all 113 streets, or pick a state. Figures are for each street's suburb, from the 2021 Census.</p>
+  <div class="hcs-find">
+    <div class="hcs-fctl"><label class="hcs-sr" for="hcs-q">Search streets or suburbs</label><input id="hcs-q" type="search" placeholder="Search a street or suburb" autocomplete="off"><label class="hcs-sr" for="hcs-st">State</label><select id="hcs-st"><option value="">All states</option><option value="ACT">ACT</option><option value="NSW">New South Wales</option><option value="NT">Northern Territory</option><option value="QLD">Queensland</option><option value="SA">South Australia</option><option value="TAS">Tasmania</option><option value="VIC">Victoria</option><option value="WA">Western Australia</option></select></div>
+    <div class="hcs-tw"><table><thead><tr><th scope="col">Street and suburb</th><th scope="col">Rent a week</th><th scope="col">Home loan a month</th></tr></thead><tbody id="hcs-rows"><tr data-st="ACT" data-csv="[&quot;Batman Street&quot;, &quot;Braddon&quot;, &quot;ACT&quot;, 495, 1803]"><td><b>Batman Street</b><span>Braddon, ACT</span></td><td class="n">&#36;495</td><td class="n">&#36;1,803</td></tr><tr data-st="ACT" data-csv="[&quot;Bogan Place&quot;, &quot;Kaleen&quot;, &quot;ACT&quot;, 460, 2167]"><td><b>Bogan Place</b><span>Kaleen, ACT</span></td><td class="n">&#36;460</td><td class="n">&#36;2,167</td></tr><tr data-st="ACT" data-csv="[&quot;Bon Scott Crescent&quot;, &quot;Moncrieff&quot;, &quot;ACT&quot;, 470, 2167]"><td><b>Bon Scott Crescent</b><span>Moncrieff, ACT</span></td><td class="n">&#36;470</td><td class="n">&#36;2,167</td></tr><tr data-st="ACT" data-csv="[&quot;Dookie Street&quot;, &quot;Farrer&quot;, &quot;ACT&quot;, 450, 2600]"><td><b>Dookie Street</b><span>Farrer, ACT</span></td><td class="n">&#36;450</td><td class="n">&#36;2,600</td></tr><tr data-st="ACT" data-csv="[&quot;Iron Knob Street&quot;, &quot;Fyshwick&quot;, &quot;ACT&quot;, 323, 3033]"><td><b>Iron Knob Street</b><span>Fyshwick, ACT</span></td><td class="n">&#36;323</td><td class="n">&#36;3,033</td></tr><tr data-st="ACT" data-csv="[&quot;Lads Place&quot;, &quot;Dunlop&quot;, &quot;ACT&quot;, 465, 2000]"><td><b>Lads Place</b><span>Dunlop, ACT</span></td><td class="n">&#36;465</td><td class="n">&#36;2,000</td></tr><tr data-st="ACT" data-csv="[&quot;Purves Place&quot;, &quot;Conder&quot;, &quot;ACT&quot;, 390, 2148]"><td><b>Purves Place</b><span>Conder, ACT</span></td><td class="n">&#36;390</td><td class="n">&#36;2,148</td></tr><tr data-st="ACT" data-csv="[&quot;Sanger Street&quot;, &quot;Franklin&quot;, &quot;ACT&quot;, 460, 1885]"><td><b>Sanger Street</b><span>Franklin, ACT</span></td><td class="n">&#36;460</td><td class="n">&#36;1,885</td></tr><tr data-st="ACT" data-csv="[&quot;Sly Place&quot;, &quot;Charnwood&quot;, &quot;ACT&quot;, 380, 1755]"><td><b>Sly Place</b><span>Charnwood, ACT</span></td><td class="n">&#36;380</td><td class="n">&#36;1,755</td></tr><tr data-st="ACT" data-csv="[&quot;Zigzag Lane&quot;, &quot;Strathnairn&quot;, &quot;ACT&quot;, 515, 2191]"><td><b>Zigzag Lane</b><span>Strathnairn, ACT</span></td><td class="n">&#36;515</td><td class="n">&#36;2,191</td></tr><tr data-st="NSW" data-csv="[&quot;Bastard Point Road&quot;, &quot;Gingkin&quot;, &quot;NSW&quot;, 160, 1100]"><td><b>Bastard Point Road</b><span>Gingkin, NSW</span></td><td class="n">&#36;160</td><td class="n">&#36;1,100</td></tr><tr data-st="NSW" data-csv="[&quot;Bingie Grumble Road&quot;, &quot;Coonabarabran&quot;, &quot;NSW&quot;, 210, 1000]"><td><b>Bingie Grumble Road</b><span>Coonabarabran, NSW</span></td><td class="n">&#36;210</td><td class="n">&#36;1,000</td></tr><tr data-st="NSW" data-csv="[&quot;Bong Bong Road&quot;, &quot;Horsley&quot;, &quot;NSW&quot;, 500, 2167]"><td><b>Bong Bong Road</b><span>Horsley, NSW</span></td><td class="n">&#36;500</td><td class="n">&#36;2,167</td></tr><tr data-st="NSW" data-csv="[&quot;Bumbaldry Road&quot;, &quot;Greenethorpe&quot;, &quot;NSW&quot;, 200, 582]"><td><b>Bumbaldry Road</b><span>Greenethorpe, NSW</span></td><td class="n">&#36;200</td><td class="n">&#36;582</td></tr><tr data-st="NSW" data-csv="[&quot;Cockadilly Road&quot;, &quot;Berrico&quot;, &quot;NSW&quot;, &quot;&quot;, &quot;&quot;]"><td><b>Cockadilly Road</b><span>Berrico, NSW</span></td><td class="n">No figure</td><td class="n">No figure</td></tr><tr data-st="NSW" data-csv="[&quot;Cranky Corner Road&quot;, &quot;Glendon Brook&quot;, &quot;NSW&quot;, 450, 2167]"><td><b>Cranky Corner Road</b><span>Glendon Brook, NSW</span></td><td class="n">&#36;450</td><td class="n">&#36;2,167</td></tr><tr data-st="NSW" data-csv="[&quot;Curly Dick Road&quot;, &quot;Meadow Flat&quot;, &quot;NSW&quot;, 323, 2000]"><td><b>Curly Dick Road</b><span>Meadow Flat, NSW</span></td><td class="n">&#36;323</td><td class="n">&#36;2,000</td></tr><tr data-st="NSW" data-csv="[&quot;Dirty Butter Creek Road&quot;, &quot;Araluen&quot;, &quot;NSW&quot;, 225, 1105]"><td><b>Dirty Butter Creek Road</b><span>Araluen, NSW</span></td><td class="n">&#36;225</td><td class="n">&#36;1,105</td></tr><tr data-st="NSW" data-csv="[&quot;Drop Bear Lane&quot;, &quot;Moore Creek&quot;, &quot;NSW&quot;, 450, 2167]"><td><b>Drop Bear Lane</b><span>Moore Creek, NSW</span></td><td class="n">&#36;450</td><td class="n">&#36;2,167</td></tr><tr data-st="NSW" data-csv="[&quot;Fat Duck Road&quot;, &quot;Woombah&quot;, &quot;NSW&quot;, 293, 1300]"><td><b>Fat Duck Road</b><span>Woombah, NSW</span></td><td class="n">&#36;293</td><td class="n">&#36;1,300</td></tr><tr data-st="NSW" data-csv="[&quot;Flirtation Avenue&quot;, &quot;Mudgee&quot;, &quot;NSW&quot;, 360, 1733]"><td><b>Flirtation Avenue</b><span>Mudgee, NSW</span></td><td class="n">&#36;360</td><td class="n">&#36;1,733</td></tr><tr data-st="NSW" data-csv="[&quot;Jolly Nose Drive&quot;, &quot;Bonny Hills&quot;, &quot;NSW&quot;, 445, 1820]"><td><b>Jolly Nose Drive</b><span>Bonny Hills, NSW</span></td><td class="n">&#36;445</td><td class="n">&#36;1,820</td></tr><tr data-st="NSW" data-csv="[&quot;Kinki Spur Road&quot;, &quot;Yarrahapinni&quot;, &quot;NSW&quot;, 250, 1547]"><td><b>Kinki Spur Road</b><span>Yarrahapinni, NSW</span></td><td class="n">&#36;250</td><td class="n">&#36;1,547</td></tr><tr data-st="NSW" data-csv="[&quot;Kissing Point Road&quot;, &quot;Turramurra&quot;, &quot;NSW&quot;, 590, 3484]"><td><b>Kissing Point Road</b><span>Turramurra, NSW</span></td><td class="n">&#36;590</td><td class="n">&#36;3,484</td></tr><tr data-st="NSW" data-csv="[&quot;Minni Ha Ha Road&quot;, &quot;Katoomba&quot;, &quot;NSW&quot;, 350, 1600]"><td><b>Minni Ha Ha Road</b><span>Katoomba, NSW</span></td><td class="n">&#36;350</td><td class="n">&#36;1,600</td></tr><tr data-st="NSW" data-csv="[&quot;Mount Horrible Road&quot;, &quot;Limekilns&quot;, &quot;NSW&quot;, 215, 1959]"><td><b>Mount Horrible Road</b><span>Limekilns, NSW</span></td><td class="n">&#36;215</td><td class="n">&#36;1,959</td></tr><tr data-st="NSW" data-csv="[&quot;Nut Bush Drive&quot;, &quot;Medowie&quot;, &quot;NSW&quot;, 430, 1950]"><td><b>Nut Bush Drive</b><span>Medowie, NSW</span></td><td class="n">&#36;430</td><td class="n">&#36;1,950</td></tr><tr data-st="NSW" data-csv="[&quot;Possum Hole Lane&quot;, &quot;Ulmarra&quot;, &quot;NSW&quot;, 260, 1105]"><td><b>Possum Hole Lane</b><span>Ulmarra, NSW</span></td><td class="n">&#36;260</td><td class="n">&#36;1,105</td></tr><tr data-st="NSW" data-csv="[&quot;Rooty Hill Road&quot;, &quot;Eastern Creek&quot;, &quot;NSW&quot;, 400, 1950]"><td><b>Rooty Hill Road</b><span>Eastern Creek, NSW</span></td><td class="n">&#36;400</td><td class="n">&#36;1,950</td></tr><tr data-st="NSW" data-csv="[&quot;Stink Pot Road&quot;, &quot;Broadway&quot;, &quot;NSW&quot;, &quot;&quot;, 1813]"><td><b>Stink Pot Road</b><span>Broadway, NSW</span></td><td class="n">No figure</td><td class="n">&#36;1,813</td></tr><tr data-st="NSW" data-csv="[&quot;Tilly Willy Street&quot;, &quot;Macksville&quot;, &quot;NSW&quot;, 320, 1300]"><td><b>Tilly Willy Street</b><span>Macksville, NSW</span></td><td class="n">&#36;320</td><td class="n">&#36;1,300</td></tr><tr data-st="NSW" data-csv="[&quot;Tongues Lane&quot;, &quot;Loomberah&quot;, &quot;NSW&quot;, 300, 1813]"><td><b>Tongues Lane</b><span>Loomberah, NSW</span></td><td class="n">&#36;300</td><td class="n">&#36;1,813</td></tr><tr data-st="NSW" data-csv="[&quot;Woody Head Road&quot;, &quot;Woody Head&quot;, &quot;NSW&quot;, &quot;&quot;, &quot;&quot;]"><td><b>Woody Head Road</b><span>Woody Head, NSW</span></td><td class="n">No figure</td><td class="n">No figure</td></tr><tr data-st="NSW" data-csv="[&quot;Yowie Avenue&quot;, &quot;Caringbah South&quot;, &quot;NSW&quot;, 730, 3380]"><td><b>Yowie Avenue</b><span>Caringbah South, NSW</span></td><td class="n">&#36;730</td><td class="n">&#36;3,380</td></tr><tr data-st="NT" data-csv="[&quot;Aaaa Road&quot;, &quot;Howard Springs&quot;, &quot;NT&quot;, 400, 2388]"><td><b>Aaaa Road</b><span>Howard Springs, NT</span></td><td class="n">&#36;400</td><td class="n">&#36;2,388</td></tr><tr data-st="NT" data-csv="[&quot;Bacon Street&quot;, &quot;Gray&quot;, &quot;NT&quot;, 300, 1725]"><td><b>Bacon Street</b><span>Gray, NT</span></td><td class="n">&#36;300</td><td class="n">&#36;1,725</td></tr><tr data-st="NT" data-csv="[&quot;Boom Place&quot;, &quot;Wagait Beach&quot;, &quot;NT&quot;, 250, 1597]"><td><b>Boom Place</b><span>Wagait Beach, NT</span></td><td class="n">&#36;250</td><td class="n">&#36;1,597</td></tr><tr data-st="NT" data-csv="[&quot;Cockburn Street&quot;, &quot;Leanyer&quot;, &quot;NT&quot;, 400, 2000]"><td><b>Cockburn Street</b><span>Leanyer, NT</span></td><td class="n">&#36;400</td><td class="n">&#36;2,000</td></tr><tr data-st="NT" data-csv="[&quot;Cocky Apple Street&quot;, &quot;Katherine East&quot;, &quot;NT&quot;, 350, 1517]"><td><b>Cocky Apple Street</b><span>Katherine East, NT</span></td><td class="n">&#36;350</td><td class="n">&#36;1,517</td></tr><tr data-st="NT" data-csv="[&quot;Crocodile Street&quot;, &quot;Lee Point&quot;, &quot;NT&quot;, 180, 2600]"><td><b>Crocodile Street</b><span>Lee Point, NT</span></td><td class="n">&#36;180</td><td class="n">&#36;2,600</td></tr><tr data-st="NT" data-csv="[&quot;Dick Ward Drive&quot;, &quot;Fannie Bay&quot;, &quot;NT&quot;, 390, 2167]"><td><b>Dick Ward Drive</b><span>Fannie Bay, NT</span></td><td class="n">&#36;390</td><td class="n">&#36;2,167</td></tr><tr data-st="NT" data-csv="[&quot;Fong Ding Road&quot;, &quot;Humpty Doo&quot;, &quot;NT&quot;, 400, 2206]"><td><b>Fong Ding Road</b><span>Humpty Doo, NT</span></td><td class="n">&#36;400</td><td class="n">&#36;2,206</td></tr><tr data-st="NT" data-csv="[&quot;Jolly Street&quot;, &quot;Woolner&quot;, &quot;NT&quot;, 440, 1950]"><td><b>Jolly Street</b><span>Woolner, NT</span></td><td class="n">&#36;440</td><td class="n">&#36;1,950</td></tr><tr data-st="NT" data-csv="[&quot;Rum Jungle Road&quot;, &quot;Rum Jungle&quot;, &quot;NT&quot;, &quot;&quot;, 1015]"><td><b>Rum Jungle Road</b><span>Rum Jungle, NT</span></td><td class="n">No figure</td><td class="n">&#36;1,015</td></tr><tr data-st="QLD" data-csv="[&quot;Bald Knob Road&quot;, &quot;Bald Knob&quot;, &quot;QLD&quot;, 330, 2300]"><td><b>Bald Knob Road</b><span>Bald Knob, QLD</span></td><td class="n">&#36;330</td><td class="n">&#36;2,300</td></tr><tr data-st="QLD" data-csv="[&quot;Balls Road&quot;, &quot;Bancroft&quot;, &quot;QLD&quot;, 200, 1519]"><td><b>Balls Road</b><span>Bancroft, QLD</span></td><td class="n">&#36;200</td><td class="n">&#36;1,519</td></tr><tr data-st="QLD" data-csv="[&quot;Bum Bum Creek Road&quot;, &quot;Emu Creek&quot;, &quot;QLD&quot;, 260, 1083]"><td><b>Bum Bum Creek Road</b><span>Emu Creek, QLD</span></td><td class="n">&#36;260</td><td class="n">&#36;1,083</td></tr><tr data-st="QLD" data-csv="[&quot;Costalot Street&quot;, &quot;Oxley&quot;, &quot;QLD&quot;, 400, 1993]"><td><b>Costalot Street</b><span>Oxley, QLD</span></td><td class="n">&#36;400</td><td class="n">&#36;1,993</td></tr><tr data-st="QLD" data-csv="[&quot;Dicky Beach Close&quot;, &quot;Dicky Beach&quot;, &quot;QLD&quot;, 400, 1863]"><td><b>Dicky Beach Close</b><span>Dicky Beach, QLD</span></td><td class="n">&#36;400</td><td class="n">&#36;1,863</td></tr><tr data-st="QLD" data-csv="[&quot;Fanny Street&quot;, &quot;Annerley&quot;, &quot;QLD&quot;, 360, 2000]"><td><b>Fanny Street</b><span>Annerley, QLD</span></td><td class="n">&#36;360</td><td class="n">&#36;2,000</td></tr><tr data-st="QLD" data-csv="[&quot;Humpybong Esplanade&quot;, &quot;Redcliffe&quot;, &quot;QLD&quot;, 335, 1610]"><td><b>Humpybong Esplanade</b><span>Redcliffe, QLD</span></td><td class="n">&#36;335</td><td class="n">&#36;1,610</td></tr><tr data-st="QLD" data-csv="[&quot;Krakatinni Close&quot;, &quot;Cedar Creek&quot;, &quot;QLD&quot;, 600, 2600]"><td><b>Krakatinni Close</b><span>Cedar Creek, QLD</span></td><td class="n">&#36;600</td><td class="n">&#36;2,600</td></tr><tr data-st="QLD" data-csv="[&quot;Pimpimbudgee Road&quot;, &quot;Pimpimbudgee&quot;, &quot;QLD&quot;, 120, 1650]"><td><b>Pimpimbudgee Road</b><span>Pimpimbudgee, QLD</span></td><td class="n">&#36;120</td><td class="n">&#36;1,650</td></tr><tr data-st="QLD" data-csv="[&quot;Sneaky Hills Road&quot;, &quot;Bowen&quot;, &quot;QLD&quot;, 270, 1500]"><td><b>Sneaky Hills Road</b><span>Bowen, QLD</span></td><td class="n">&#36;270</td><td class="n">&#36;1,500</td></tr><tr data-st="QLD" data-csv="[&quot;Thong Avenue&quot;, &quot;Stockyard&quot;, &quot;QLD&quot;, &quot;&quot;, &quot;&quot;]"><td><b>Thong Avenue</b><span>Stockyard, QLD</span></td><td class="n">No figure</td><td class="n">No figure</td></tr><tr data-st="QLD" data-csv="[&quot;Tinkle Creek Road&quot;, &quot;Lannercost&quot;, &quot;QLD&quot;, 193, 1517]"><td><b>Tinkle Creek Road</b><span>Lannercost, QLD</span></td><td class="n">&#36;193</td><td class="n">&#36;1,517</td></tr><tr data-st="QLD" data-csv="[&quot;Ugly Gully Road&quot;, &quot;Innisplain&quot;, &quot;QLD&quot;, 250, 2006]"><td><b>Ugly Gully Road</b><span>Innisplain, QLD</span></td><td class="n">&#36;250</td><td class="n">&#36;2,006</td></tr><tr data-st="QLD" data-csv="[&quot;Uranus Avenue&quot;, &quot;Seven Hills&quot;, &quot;QLD&quot;, 450, 2700]"><td><b>Uranus Avenue</b><span>Seven Hills, QLD</span></td><td class="n">&#36;450</td><td class="n">&#36;2,700</td></tr><tr data-st="QLD" data-csv="[&quot;Weenah Street&quot;, &quot;Bracken Ridge&quot;, &quot;QLD&quot;, 410, 1800]"><td><b>Weenah Street</b><span>Bracken Ridge, QLD</span></td><td class="n">&#36;410</td><td class="n">&#36;1,800</td></tr><tr data-st="QLD" data-csv="[&quot;Yorkeys Knob Road&quot;, &quot;Yorkeys Knob&quot;, &quot;QLD&quot;, 310, 1357]"><td><b>Yorkeys Knob Road</b><span>Yorkeys Knob, QLD</span></td><td class="n">&#36;310</td><td class="n">&#36;1,357</td></tr><tr data-st="SA" data-csv="[&quot;Dead Horse Gully Road&quot;, &quot;Crystal Brook&quot;, &quot;SA&quot;, 189, 975]"><td><b>Dead Horse Gully Road</b><span>Crystal Brook, SA</span></td><td class="n">&#36;189</td><td class="n">&#36;975</td></tr><tr data-st="SA" data-csv="[&quot;Ding Dong Road&quot;, &quot;Dawesley&quot;, &quot;SA&quot;, 290, 1855]"><td><b>Ding Dong Road</b><span>Dawesley, SA</span></td><td class="n">&#36;290</td><td class="n">&#36;1,855</td></tr><tr data-st="SA" data-csv="[&quot;Dirty Corner Road&quot;, &quot;Beatty&quot;, &quot;SA&quot;, &quot;&quot;, &quot;&quot;]"><td><b>Dirty Corner Road</b><span>Beatty, SA</span></td><td class="n">No figure</td><td class="n">No figure</td></tr><tr data-st="SA" data-csv="[&quot;Dismal Swamp Road&quot;, &quot;Dismal Swamp&quot;, &quot;SA&quot;, 150, 1417]"><td><b>Dismal Swamp Road</b><span>Dismal Swamp, SA</span></td><td class="n">&#36;150</td><td class="n">&#36;1,417</td></tr><tr data-st="SA" data-csv="[&quot;Dodgy Drive&quot;, &quot;Andamooka&quot;, &quot;SA&quot;, 150, 867]"><td><b>Dodgy Drive</b><span>Andamooka, SA</span></td><td class="n">&#36;150</td><td class="n">&#36;867</td></tr><tr data-st="SA" data-csv="[&quot;Grumpy Road&quot;, &quot;Condowie&quot;, &quot;SA&quot;, 150, 934]"><td><b>Grumpy Road</b><span>Condowie, SA</span></td><td class="n">&#36;150</td><td class="n">&#36;934</td></tr><tr data-st="SA" data-csv="[&quot;Holder Bottom Road&quot;, &quot;Holder&quot;, &quot;SA&quot;, 220, 977]"><td><b>Holder Bottom Road</b><span>Holder, SA</span></td><td class="n">&#36;220</td><td class="n">&#36;977</td></tr><tr data-st="SA" data-csv="[&quot;Misery Corner Road&quot;, &quot;Cowell&quot;, &quot;SA&quot;, 200, 1040]"><td><b>Misery Corner Road</b><span>Cowell, SA</span></td><td class="n">&#36;200</td><td class="n">&#36;1,040</td></tr><tr data-st="SA" data-csv="[&quot;Nuts Road&quot;, &quot;Koolunga&quot;, &quot;SA&quot;, 175, 635]"><td><b>Nuts Road</b><span>Koolunga, SA</span></td><td class="n">&#36;175</td><td class="n">&#36;635</td></tr><tr data-st="SA" data-csv="[&quot;Pinchgut Road&quot;, &quot;Millicent&quot;, &quot;SA&quot;, 175, 902]"><td><b>Pinchgut Road</b><span>Millicent, SA</span></td><td class="n">&#36;175</td><td class="n">&#36;902</td></tr><tr data-st="SA" data-csv="[&quot;Rubbish Tip Road&quot;, &quot;Rhynie&quot;, &quot;SA&quot;, 200, 1134]"><td><b>Rubbish Tip Road</b><span>Rhynie, SA</span></td><td class="n">&#36;200</td><td class="n">&#36;1,134</td></tr><tr data-st="SA" data-csv="[&quot;Stinky Creek Road&quot;, &quot;Tiatukia&quot;, &quot;SA&quot;, 320, 1560]"><td><b>Stinky Creek Road</b><span>Tiatukia, SA</span></td><td class="n">&#36;320</td><td class="n">&#36;1,560</td></tr><tr data-st="SA" data-csv="[&quot;Tickle Road&quot;, &quot;Mintaro&quot;, &quot;SA&quot;, 295, 1475]"><td><b>Tickle Road</b><span>Mintaro, SA</span></td><td class="n">&#36;295</td><td class="n">&#36;1,475</td></tr><tr data-st="TAS" data-csv="[&quot;Blubber Head Road&quot;, &quot;Dover&quot;, &quot;TAS&quot;, 295, 1170]"><td><b>Blubber Head Road</b><span>Dover, TAS</span></td><td class="n">&#36;295</td><td class="n">&#36;1,170</td></tr><tr data-st="TAS" data-csv="[&quot;Boat Hole Road&quot;, &quot;Bridport&quot;, &quot;TAS&quot;, 270, 1300]"><td><b>Boat Hole Road</b><span>Bridport, TAS</span></td><td class="n">&#36;270</td><td class="n">&#36;1,300</td></tr><tr data-st="TAS" data-csv="[&quot;Boomer Jetty Road&quot;, &quot;Boomer Bay&quot;, &quot;TAS&quot;, 220, 1083]"><td><b>Boomer Jetty Road</b><span>Boomer Bay, TAS</span></td><td class="n">&#36;220</td><td class="n">&#36;1,083</td></tr><tr data-st="TAS" data-csv="[&quot;Dafts Road&quot;, &quot;Lietinna&quot;, &quot;TAS&quot;, 180, 1507]"><td><b>Dafts Road</b><span>Lietinna, TAS</span></td><td class="n">&#36;180</td><td class="n">&#36;1,507</td></tr><tr data-st="TAS" data-csv="[&quot;Doctor Dicks Drive&quot;, &quot;Port Huon&quot;, &quot;TAS&quot;, 278, 1300]"><td><b>Doctor Dicks Drive</b><span>Port Huon, TAS</span></td><td class="n">&#36;278</td><td class="n">&#36;1,300</td></tr><tr data-st="TAS" data-csv="[&quot;Hungry Flats Road&quot;, &quot;Colebrook&quot;, &quot;TAS&quot;, 225, 1083]"><td><b>Hungry Flats Road</b><span>Colebrook, TAS</span></td><td class="n">&#36;225</td><td class="n">&#36;1,083</td></tr><tr data-st="TAS" data-csv="[&quot;Lucky Strike Road&quot;, &quot;North Scottsdale&quot;, &quot;TAS&quot;, 200, 1300]"><td><b>Lucky Strike Road</b><span>North Scottsdale, TAS</span></td><td class="n">&#36;200</td><td class="n">&#36;1,300</td></tr><tr data-st="TAS" data-csv="[&quot;Nowhere Else Road&quot;, &quot;Nowhere Else&quot;, &quot;TAS&quot;, &quot;&quot;, &quot;&quot;]"><td><b>Nowhere Else Road</b><span>Nowhere Else, TAS</span></td><td class="n">No figure</td><td class="n">No figure</td></tr><tr data-st="TAS" data-csv="[&quot;Pensioners Row&quot;, &quot;Westbury&quot;, &quot;TAS&quot;, 260, 1249]"><td><b>Pensioners Row</b><span>Westbury, TAS</span></td><td class="n">&#36;260</td><td class="n">&#36;1,249</td></tr><tr data-st="TAS" data-csv="[&quot;Whisky Road&quot;, &quot;St Leonards&quot;, &quot;TAS&quot;, 290, 1300]"><td><b>Whisky Road</b><span>St Leonards, TAS</span></td><td class="n">&#36;290</td><td class="n">&#36;1,300</td></tr><tr data-st="VIC" data-csv="[&quot;Black Bottom Road&quot;, &quot;Lexton&quot;, &quot;VIC&quot;, 200, 884]"><td><b>Black Bottom Road</b><span>Lexton, VIC</span></td><td class="n">&#36;200</td><td class="n">&#36;884</td></tr><tr data-st="VIC" data-csv="[&quot;Bullock Bottom Road&quot;, &quot;Rainbow&quot;, &quot;VIC&quot;, 100, 500]"><td><b>Bullock Bottom Road</b><span>Rainbow, VIC</span></td><td class="n">&#36;100</td><td class="n">&#36;500</td></tr><tr data-st="VIC" data-csv="[&quot;Busty Road&quot;, &quot;Apollo Bay&quot;, &quot;VIC&quot;, 300, 1700]"><td><b>Busty Road</b><span>Apollo Bay, VIC</span></td><td class="n">&#36;300</td><td class="n">&#36;1,700</td></tr><tr data-st="VIC" data-csv="[&quot;Cat Jump Road&quot;, &quot;Donvale&quot;, &quot;VIC&quot;, 450, 2500]"><td><b>Cat Jump Road</b><span>Donvale, VIC</span></td><td class="n">&#36;450</td><td class="n">&#36;2,500</td></tr><tr data-st="VIC" data-csv="[&quot;Clitus Avenue&quot;, &quot;Glen Iris&quot;, &quot;VIC&quot;, 450, 2830]"><td><b>Clitus Avenue</b><span>Glen Iris, VIC</span></td><td class="n">&#36;450</td><td class="n">&#36;2,830</td></tr><tr data-st="VIC" data-csv="[&quot;Dafter Road&quot;, &quot;Woodend&quot;, &quot;VIC&quot;, 400, 2000]"><td><b>Dafter Road</b><span>Woodend, VIC</span></td><td class="n">&#36;400</td><td class="n">&#36;2,000</td></tr><tr data-st="VIC" data-csv="[&quot;Double Delight Drive&quot;, &quot;Beaconsfield&quot;, &quot;VIC&quot;, 390, 2000]"><td><b>Double Delight Drive</b><span>Beaconsfield, VIC</span></td><td class="n">&#36;390</td><td class="n">&#36;2,000</td></tr><tr data-st="VIC" data-csv="[&quot;Droop Street&quot;, &quot;Footscray&quot;, &quot;VIC&quot;, 355, 1940]"><td><b>Droop Street</b><span>Footscray, VIC</span></td><td class="n">&#36;355</td><td class="n">&#36;1,940</td></tr><tr data-st="VIC" data-csv="[&quot;Eel Race Road&quot;, &quot;Carrum&quot;, &quot;VIC&quot;, 406, 2069]"><td><b>Eel Race Road</b><span>Carrum, VIC</span></td><td class="n">&#36;406</td><td class="n">&#36;2,069</td></tr><tr data-st="VIC" data-csv="[&quot;Lusty Lane&quot;, &quot;Nyah West&quot;, &quot;VIC&quot;, 188, 650]"><td><b>Lusty Lane</b><span>Nyah West, VIC</span></td><td class="n">&#36;188</td><td class="n">&#36;650</td></tr><tr data-st="VIC" data-csv="[&quot;Madmans Gully Road&quot;, &quot;Beechworth&quot;, &quot;VIC&quot;, 300, 1550]"><td><b>Madmans Gully Road</b><span>Beechworth, VIC</span></td><td class="n">&#36;300</td><td class="n">&#36;1,550</td></tr><tr data-st="VIC" data-csv="[&quot;Mount Fatigue Road&quot;, &quot;Toora North&quot;, &quot;VIC&quot;, 299, 925]"><td><b>Mount Fatigue Road</b><span>Toora North, VIC</span></td><td class="n">&#36;299</td><td class="n">&#36;925</td></tr><tr data-st="VIC" data-csv="[&quot;Pancake Creek Road&quot;, &quot;Cockatoo&quot;, &quot;VIC&quot;, 370, 1742]"><td><b>Pancake Creek Road</b><span>Cockatoo, VIC</span></td><td class="n">&#36;370</td><td class="n">&#36;1,742</td></tr><tr data-st="VIC" data-csv="[&quot;Pooh Corner Lane&quot;, &quot;Freeburgh&quot;, &quot;VIC&quot;, 350, 1083]"><td><b>Pooh Corner Lane</b><span>Freeburgh, VIC</span></td><td class="n">&#36;350</td><td class="n">&#36;1,083</td></tr><tr data-st="VIC" data-csv="[&quot;Pudding Bag Road&quot;, &quot;Drummond&quot;, &quot;VIC&quot;, 380, 1975]"><td><b>Pudding Bag Road</b><span>Drummond, VIC</span></td><td class="n">&#36;380</td><td class="n">&#36;1,975</td></tr><tr data-st="VIC" data-csv="[&quot;Rotten Lane&quot;, &quot;Lal Lal&quot;, &quot;VIC&quot;, 290, 1681]"><td><b>Rotten Lane</b><span>Lal Lal, VIC</span></td><td class="n">&#36;290</td><td class="n">&#36;1,681</td></tr><tr data-st="VIC" data-csv="[&quot;Screw Creek Lane&quot;, &quot;Inverloch&quot;, &quot;VIC&quot;, 346, 1700]"><td><b>Screw Creek Lane</b><span>Inverloch, VIC</span></td><td class="n">&#36;346</td><td class="n">&#36;1,700</td></tr><tr data-st="VIC" data-csv="[&quot;Scrubbers End&quot;, &quot;Dinner Plain&quot;, &quot;VIC&quot;, 269, 1452]"><td><b>Scrubbers End</b><span>Dinner Plain, VIC</span></td><td class="n">&#36;269</td><td class="n">&#36;1,452</td></tr><tr data-st="VIC" data-csv="[&quot;Titwobble Lane&quot;, &quot;Wedderburn&quot;, &quot;VIC&quot;, 174, 802]"><td><b>Titwobble Lane</b><span>Wedderburn, VIC</span></td><td class="n">&#36;174</td><td class="n">&#36;802</td></tr><tr data-st="VIC" data-csv="[&quot;Vegemite Way&quot;, &quot;Port Melbourne&quot;, &quot;VIC&quot;, 540, 2500]"><td><b>Vegemite Way</b><span>Port Melbourne, VIC</span></td><td class="n">&#36;540</td><td class="n">&#36;2,500</td></tr><tr data-st="WA" data-csv="[&quot;Beer Bottle Road&quot;, &quot;Darkan&quot;, &quot;WA&quot;, 151, 980]"><td><b>Beer Bottle Road</b><span>Darkan, WA</span></td><td class="n">&#36;151</td><td class="n">&#36;980</td></tr><tr data-st="WA" data-csv="[&quot;Cake Road&quot;, &quot;Kronkup&quot;, &quot;WA&quot;, 263, 1625]"><td><b>Cake Road</b><span>Kronkup, WA</span></td><td class="n">&#36;263</td><td class="n">&#36;1,625</td></tr><tr data-st="WA" data-csv="[&quot;Dancing Road&quot;, &quot;Banksia Grove&quot;, &quot;WA&quot;, 360, 1800]"><td><b>Dancing Road</b><span>Banksia Grove, WA</span></td><td class="n">&#36;360</td><td class="n">&#36;1,800</td></tr><tr data-st="WA" data-csv="[&quot;Dog Hole Road&quot;, &quot;Kadathinni&quot;, &quot;WA&quot;, &quot;&quot;, &quot;&quot;]"><td><b>Dog Hole Road</b><span>Kadathinni, WA</span></td><td class="n">No figure</td><td class="n">No figure</td></tr><tr data-st="WA" data-csv="[&quot;Fluke View&quot;, &quot;Hazelmere&quot;, &quot;WA&quot;, 300, 1903]"><td><b>Fluke View</b><span>Hazelmere, WA</span></td><td class="n">&#36;300</td><td class="n">&#36;1,903</td></tr><tr data-st="WA" data-csv="[&quot;Junk Road&quot;, &quot;Burracoppin&quot;, &quot;WA&quot;, 120, 1237]"><td><b>Junk Road</b><span>Burracoppin, WA</span></td><td class="n">&#36;120</td><td class="n">&#36;1,237</td></tr><tr data-st="WA" data-csv="[&quot;Struggle Street&quot;, &quot;Xantippe&quot;, &quot;WA&quot;, &quot;&quot;, &quot;&quot;]"><td><b>Struggle Street</b><span>Xantippe, WA</span></td><td class="n">No figure</td><td class="n">No figure</td></tr><tr data-st="WA" data-csv="[&quot;Useless Loop Road&quot;, &quot;Useless Loop&quot;, &quot;WA&quot;, 400, &quot;&quot;]"><td><b>Useless Loop Road</b><span>Useless Loop, WA</span></td><td class="n">&#36;400</td><td class="n">No figure</td></tr><tr data-st="WA" data-csv="[&quot;Wanke Street&quot;, &quot;Katanning&quot;, &quot;WA&quot;, 200, 1005]"><td><b>Wanke Street</b><span>Katanning, WA</span></td><td class="n">&#36;200</td><td class="n">&#36;1,005</td></tr><tr data-st="WA" data-csv="[&quot;Willy Wagtail Close&quot;, &quot;Lake Clifton&quot;, &quot;WA&quot;, 250, 1950]"><td><b>Willy Wagtail Close</b><span>Lake Clifton, WA</span></td><td class="n">&#36;250</td><td class="n">&#36;1,950</td></tr></tbody></table></div>
+    <p class="hcs-fnote"><span id="hcs-count" aria-live="polite">Showing all 113 streets.</span> <a href="#" id="hcs-csv">Download all 113 as a spreadsheet (CSV)</a></p>
+  </div>
+
+  <figure class="hcs-photo hcs-wide hcs-banner"><img src="https://ash23-png.github.io/hello-capital-silliest-streets/silliest-streets-photo-revesby-home.jpg" alt="A cream weatherboard cottage with a blue tin roof and a front veranda in Revesby, Sydney" width="1600" height="1064" loading="lazy"><figcaption>A cottage in Revesby, Sydney. Photo: Paddy Pohlod, Unsplash</figcaption></figure>
+
+  <h2>Does a silly name cost you?</h2>
+  <p>We tested this in New South Wales, using 25 years of home sales. For each home sold on a silly street, we compared its price with other homes sold in the same suburb that year. Then we averaged the gaps.</p>
+  <ul class="hcs-answer" role="list">
+    <li><strong>The answer:</strong> about 3.5% cheaper than their suburb.</li>
+    <li><strong>Is that a real discount?</strong> No. We ran the same test on random groups of ordinary streets with similar sales. They usually came out somewhere between about 9% cheaper and 18% dearer, just by chance. So 3.5% is normal.</li>
+  </ul>
+  <p>Single streets swung a long way, both ways:</p>
+  <ul class="hcs-swing" role="list">
+    <li><strong>Kissing Point Road, Turramurra:</strong> about 14% below its suburb. On recent prices, that's roughly &#36;460,000 less than a typical Turramurra house.</li>
+    <li><strong>Yowie Avenue, Caringbah South:</strong> about 14% above its suburb, roughly &#36;340,000 more than a typical Caringbah South house.</li>
+    <li><strong>Bong Bong Road, Horsley:</strong> about 2% below its suburb, so barely any different.</li>
+  </ul>
+  <p>Kissing Point Road is a busy main road, and busy roads often sell for less. Turramurra's Comenarra Parkway, a main road with a very ordinary name, sat about 30% below the rest of the suburb. Where a street is matters far more than what it's called.</p>
+
+  <div class="hcs-chart">
+  <h3>Silly names at every price</h3>
+  <p>The typical house price in each street's suburb, from the latest full year of sales. New South Wales only, where sales records are free to use.</p>
+  <ul class="hcs-prices">
+<li><span class="hcs-pl"><b>Bingie Grumble Road</b>Coonabarabran</span><span class="hcs-pb"><i style="width:8%"></i><span class="hcs-ref" style="left:31.6%" aria-hidden="true"></span></span><span class="hcs-pv">&#36;290,000</span></li>
+<li><span class="hcs-pl"><b>Drop Bear Lane</b>Moore Creek</span><span class="hcs-pb"><i style="width:14%"></i><span class="hcs-ref" style="left:31.6%" aria-hidden="true"></span></span><span class="hcs-pv">&#36;480,000</span></li>
+<li><span class="hcs-pl"><b>Possum Hole Lane</b>Ulmarra</span><span class="hcs-pb"><i style="width:17%"></i><span class="hcs-ref" style="left:31.6%" aria-hidden="true"></span></span><span class="hcs-pv">&#36;590,000</span></li>
+<li><span class="hcs-pl"><b>Tilly Willy Street</b>Macksville</span><span class="hcs-pb"><i style="width:18%"></i><span class="hcs-ref" style="left:31.6%" aria-hidden="true"></span></span><span class="hcs-pv">&#36;620,000</span></li>
+<li><span class="hcs-pl"><b>Flirtation Avenue</b>Mudgee</span><span class="hcs-pb"><i style="width:21%"></i><span class="hcs-ref" style="left:31.6%" aria-hidden="true"></span></span><span class="hcs-pv">&#36;710,000</span></li>
+<li><span class="hcs-pl"><b>Minni Ha Ha Road</b>Katoomba</span><span class="hcs-pb"><i style="width:25%"></i><span class="hcs-ref" style="left:31.6%" aria-hidden="true"></span></span><span class="hcs-pv">&#36;860,000</span></li>
+<li><span class="hcs-pl"><b>Fat Duck Road</b>Woombah</span><span class="hcs-pb"><i style="width:27%"></i><span class="hcs-ref" style="left:31.6%" aria-hidden="true"></span></span><span class="hcs-pv">&#36;900,000</span></li>
+<li><span class="hcs-pl"><b>Bong Bong Road</b>Horsley</span><span class="hcs-pb"><i style="width:27%"></i><span class="hcs-ref" style="left:31.6%" aria-hidden="true"></span></span><span class="hcs-pv">&#36;900,000</span></li>
+<li><span class="hcs-pl"><b>Nut Bush Drive</b>Medowie</span><span class="hcs-pb"><i style="width:28%"></i><span class="hcs-ref" style="left:31.6%" aria-hidden="true"></span></span><span class="hcs-pv">&#36;940,000</span></li>
+<li><span class="hcs-pl"><b>Jolly Nose Drive</b>Bonny Hills</span><span class="hcs-pb"><i style="width:28%"></i><span class="hcs-ref" style="left:31.6%" aria-hidden="true"></span></span><span class="hcs-pv">&#36;960,000</span></li>
+<li><span class="hcs-pl"><b>Yowie Avenue</b>Caringbah South</span><span class="hcs-pb"><i style="width:72%"></i><span class="hcs-ref" style="left:31.6%" aria-hidden="true"></span></span><span class="hcs-pv">&#36;2.4 million</span></li>
+<li><span class="hcs-pl"><b>Kissing Point Road</b>Turramurra</span><span class="hcs-pb"><i style="width:100%"></i><span class="hcs-ref" style="left:31.6%" aria-hidden="true"></span></span><span class="hcs-pv">&#36;3.4 million</span></li>
+</ul><p class="hcs-pnote"><span class="hcs-key-line" aria-hidden="true"></span>Typical house in New South Wales: about &#36;1.1 million.</p>
+  </div>
+
+  <blockquote><p>"People buy a home for the backyard, the neighbours and the commute, not the name on the sign. Even if it means spelling it out for every delivery driver."</p><cite>A spokesperson for Hello Capital</cite></blockquote>
+
+  <h2>What it means for your repayments</h2>
+  <p>The average new home loan in Australia is about &#36;736,000. At an interest rate of 6.38% over 30 years, that's about &#36;4,594 a month in repayments.</p>
+  <p>If a silly name took 3.5% off the price, you'd save about &#36;160 a month. We didn't find a reliable discount like that. But a rate half a point lower would save about &#36;238 a month. That's more than the 3.5% gap would save.</p>
+
+  <h2>Why the rate matters more than the street</h2>
+  <p>A home's price comes from where it is, not what the sign says. The rate is the part you can shop around.</p>
+  <div class="hcs-cta"><p>That's our job. We compare more than 90 lenders and make them fight for your business, so you pay less. And we charge no broker fee. Work out what you could borrow with our <a href="https://www.hellocapital.com.au/calculators/borrowing-power">Borrowing Power Calculator</a>, check repayments with our <a href="https://www.hellocapital.com.au/calculators/repayments">Repayment Calculator</a>, or read about our <a href="https://www.hellocapital.com.au/home-loans">home loans</a>.</p></div>
+  <h2 id="hcs-method">Methodology</h2>
+  <div class="hcs-small">
+    <p>Hello Capital gathered 113 silly street names in December 2026, at least ten from every state and territory, using published lists, map labels and the national address file (G-NAF). Each name appears once. We picked the silliest by our own judgement.</p>
+    <p><strong>Census figures:</strong> the typical (median) weekly rent and monthly home loan repayment for each street's suburb, from the 2021 Census. Rent covers all rented homes, houses and units. Some figures are rounded by the ABS, so similar suburbs can match. Places with fewer than 50 residents have no figure. Map dots show each street's suburb, not the street itself.</p>
+    <p><strong>Price test:</strong> New South Wales Valuer General sales, 2001 to 2025. House sales of &#36;100,000 or more, with no units or part-interest sales. Each sale was compared with other sales in the same suburb and year (at least five needed). We averaged the gaps for each street, then across streets. As a check, we ran the same test on thousands of random sets of ordinary streets with similar numbers of sales. Dollar figures apply a street's gap to the typical 2025 house price in its suburb, so they are rough guides, not actual sales.</p>
+    <p><strong>House prices:</strong> the median price of 2025 house sales in each suburb with at least ten sales, from the NSW Valuer General.</p>
+    <p><strong>Repayments:</strong> a 6.38% rate (Reserve Bank average for new owner-occupier principal-and-interest loans, October 2026), a &#36;736,000 loan (ABS average new owner-occupier loan, September quarter 2026) and a 30-year term, which is our assumption. These are examples, not a quote or advice.</p>
+    <p><strong>Limits:</strong> prices were tested in New South Wales only, on 11 silly-named streets with at least five sales each (664 sales in all). Samples are small, and which streets count as silly is a judgement call.</p>
+    <h3>Sources</h3>
+    <ul>
+      <li>Property sales: NSW Valuer General, bulk property sales information, 2001 to 2025</li>
+      <li>Census figures: Australian Bureau of Statistics, 2021 Census (suburb and state QuickStats)</li>
+      <li>Loan size: Australian Bureau of Statistics, Lending Indicators, September quarter 2026</li>
+      <li>Interest rate: Reserve Bank of Australia, Table F6, October 2026</li>
+      <li>Street names: published lists, map labels and G-NAF</li>
+      <li>Map: state outlines from Natural Earth; suburb positions from ABS 2021 suburb boundaries</li>
+    </ul>
+    <p>G-NAF © Geoscape Australia licensed by the Commonwealth of Australia under the Open Geo-coded National Address File (G-NAF) End User Licence Agreement.</p>
+    <p>The full list of 113 streets, with every figure, can be downloaded from the Find your street table (CSV).</p>
+    <p>Journalists and bloggers are welcome to use our findings and map, with credit to Hello Capital and a link to this page. <a href="https://ash23-png.github.io/hello-capital-silliest-streets/silliest-street-names-map-full.jpg" target="_blank" rel="noopener">Download the full-size map</a>.</p>
+  </div>
+</article>
+
+<!-- Search and download for the Find your street table. Only needed once on the page. -->
+<script>(function(){var q=document.getElementById("hcs-q"),st=document.getElementById("hcs-st"),rows=[].slice.call(document.querySelectorAll("#hcs-rows tr")),c=document.getElementById("hcs-count");
+function f(){var t=q.value.trim().toLowerCase(),s=st.value,n=0;rows.forEach(function(r){var ok=(!s||r.getAttribute("data-st")===s)&&(!t||r.textContent.toLowerCase().indexOf(t)>-1);r.style.display=ok?"":"none";if(ok)n++;});c.textContent=n===rows.length?"Showing all "+n+" streets.":"Showing "+n+" of "+rows.length+" streets.";}
+q.addEventListener("input",f);st.addEventListener("change",f);
+document.getElementById("hcs-csv").addEventListener("click",function(e){e.preventDefault();var L=[["Street", "Suburb", "State", "Typical rent per week (2021 Census, suburb)", "Typical home loan repayment per month (2021 Census, suburb)"]];rows.forEach(function(r){L.push(JSON.parse(r.getAttribute("data-csv")));});
+var NL=String.fromCharCode(10),CR=String.fromCharCode(13),BOM=String.fromCharCode(65279);var csv=L.map(function(a){return a.map(function(v){v=String(v==null?"":v);return (v.indexOf(",")>-1||v.indexOf('"')>-1||v.indexOf(NL)>-1)?'"'+v.replace(/"/g,'""')+'"':v;}).join(",");}).join(CR+NL);
+var b=new Blob([BOM+csv],{type:"text/csv;charset=utf-8"}),a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="australia-silliest-street-names.csv";document.body.appendChild(a);a.click();a.remove();});})();</script>
+<!-- Tap-to-zoom viewer for the map, and safe sizing for the wide strips. Only needed once on the page. -->
+<script>
+(function(){var a=document.getElementById("hcs-maplink");if(!a)return;var lb=null,sc=null,img=null,back=null,drag=null;
+function close(){if(!lb)return;lb.hidden=true;document.documentElement.style.overflow="";if(back)back.focus();}
+function build(){lb=document.createElement("div");lb.className="hcs hcs-lb";lb.setAttribute("role","dialog");lb.setAttribute("aria-modal","true");lb.setAttribute("aria-label","Full-size map");
+var bar=document.createElement("div");bar.className="hcs-lb-bar";var hint=document.createElement("span");hint.className="hcs-lb-hint";hint.textContent="Drag to explore";
+var x=document.createElement("button");x.type="button";x.className="hcs-lb-x";x.textContent="Close";x.addEventListener("click",close);bar.appendChild(hint);bar.appendChild(x);
+sc=document.createElement("div");sc.className="hcs-lb-s";sc.tabIndex=0;img=document.createElement("img");img.alt=a.querySelector("img").alt;img.decoding="async";sc.appendChild(img);
+lb.appendChild(sc);lb.appendChild(bar);document.body.appendChild(lb);
+lb.addEventListener("keydown",function(e){if(e.key==="Escape"){e.preventDefault();close();}else if(e.key==="Tab"){var f=[x,sc],i=f.indexOf(document.activeElement);e.preventDefault();f[(i+(e.shiftKey?f.length-1:1))%f.length].focus();}});
+sc.addEventListener("pointerdown",function(e){if(e.pointerType!=="mouse")return;drag={x:e.clientX,y:e.clientY,l:sc.scrollLeft,t:sc.scrollTop};sc.classList.add("hcs-drag");e.preventDefault();});
+window.addEventListener("pointermove",function(e){if(!drag)return;sc.scrollLeft=drag.l-(e.clientX-drag.x);sc.scrollTop=drag.t-(e.clientY-drag.y);});
+window.addEventListener("pointerup",function(){drag=null;if(sc)sc.classList.remove("hcs-drag");});
+img.addEventListener("load",centre);}
+function centre(){if(!sc||!img.complete)return;sc.scrollLeft=(sc.scrollWidth-sc.clientWidth)*0.62;sc.scrollTop=(sc.scrollHeight-sc.clientHeight)*0.5;}
+a.addEventListener("click",function(e){if(e.ctrlKey||e.metaKey||e.shiftKey||e.button)return;e.preventDefault();back=a;if(!lb)build();
+if(!img.getAttribute("src"))img.src=a.getAttribute("href");lb.hidden=false;document.documentElement.style.overflow="hidden";centre();lb.querySelector(".hcs-lb-x").focus();});})();
+
+(function(){var art=document.querySelector("article.hcs");if(!art)return;
+function px(el,p){return parseFloat(getComputedStyle(el)[p])||0;}
+function fit(){var p=art.parentElement,x=0;if(p){var a=art.getBoundingClientRect(),r=p.getBoundingClientRect(),vw=document.documentElement.clientWidth;
+var cl=a.left+px(art,"paddingLeft"),cr=a.right-px(art,"paddingRight"),cw=cr-cl;
+var pl=Math.max(r.left+px(p,"paddingLeft"),0),pr=Math.min(r.right-px(p,"paddingRight"),vw);
+x=Math.floor(Math.min(cl-pl-24,pr-cr-24,(1040-cw)/2));if(!(x>=24))x=0;}
+art.style.setProperty("--hcs-x",x+"px");}
+fit();window.addEventListener("resize",fit);})();
+</script>
+<!-- ===== END OF PAGE BLOCK ===== -->
